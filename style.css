@@ -483,3 +483,12 @@ html[dir="rtl"] .eyebrow, html[dir="rtl"] .label, html[dir="rtl"] .proof { lette
 .pay-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
 .pay-line code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1rem;background:rgba(0,0,0,.05);border:1px solid var(--line,#e3e3de);border-radius:8px;padding:8px 12px;direction:ltr;unicode-bidi:embed;word-break:break-all}
 .pay-card .fineprint{margin:0}
+
+/* Telegram block in contact area */
+.subhead{margin:34px 0 6px;font-size:1.15rem}
+.tg-list{list-style:none;margin:16px 0 30px;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tg-item{background:var(--card,#fff);border:1px solid var(--line,#e3e3de);border-radius:14px;padding:18px 18px 6px}
+.tg-item p{margin:8px 0 12px;line-height:1.55}
+.tg-link{display:inline-block;font-weight:700;color:#0f5c46;text-decoration:none;border-bottom:2px solid rgba(15,92,70,.25);padding-bottom:2px}
+.tg-link:hover{border-bottom-color:#0f5c46}
+.pay-card-wide{max-width:640px}

@@ -505,6 +505,7 @@ html[dir="rtl"] .eyebrow, html[dir="rtl"] .label, html[dir="rtl"] .proof { lette
   .ea-list li a { flex: 1 1 100%; }
   .ea-list li .ea-price { margin-inline-start: auto; }
 }
-.broker-wordmark{display:flex;align-items:center;justify-content:center;aspect-ratio:2/1;background:#fff;border:1px solid var(--line,#e3e3de);border-radius:16px}
-.broker-wordmark span{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:clamp(30px,5vw,54px);letter-spacing:-.02em;color:#0b0b0b}
+/* The Exness logo sits on its own dark navy, so the card uses the same colour and no seam shows. */
+.broker-art{background:#050d20;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+.broker-art img{width:100%;height:100%;object-fit:contain;display:block}
 .ea-mql{font-size:12px;color:var(--ink-faint,#5d6b66);margin-inline-start:6px;text-decoration:none;border-bottom:1px solid var(--line,#e3e3de)}

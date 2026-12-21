@@ -15,10 +15,12 @@
   if (iframe) {
     var src = iframe.getAttribute('data-form-src') || '';
     if (src && src !== PLACEHOLDER) {
-      iframe.setAttribute('src', src);
+      /* hl=en keeps the form itself in English and left to right, whatever language the visitor's Google account is set to. */
+      var langSrc = src + (src.indexOf('?') > -1 ? '&' : '?') + 'hl=en';
+      iframe.setAttribute('src', langSrc);
       if (direct) {
         // The public form link is the embed URL without the embedded flag.
-        direct.setAttribute('href', src.replace('?embedded=true', ''));
+        direct.setAttribute('href', src.replace('?embedded=true', '') + '?hl=en');
         direct.removeAttribute('id');
       }
     } else {

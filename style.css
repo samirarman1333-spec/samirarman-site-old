@@ -271,6 +271,28 @@ p { margin: 0 0 1em; }
 .footer-links { display: flex; gap: 20px; font-size: 14px; margin: 18px 0 10px; }
 .copyright { font-size: 13px; color: var(--ink-faint); margin: 0; }
 
+/* Analytics consent bar: fixed to the bottom, quiet, above everything else. */
+.consent {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  background: #fff; border-top: 1px solid var(--line);
+  box-shadow: 0 -6px 24px rgba(23, 24, 28, .08);
+  padding: 16px 0;
+}
+.consent-inner { display: flex; align-items: center; gap: 20px; justify-content: space-between; }
+.consent p { margin: 0; font-size: 14px; color: var(--ink-soft); max-width: 62em; }
+.consent-actions { display: flex; gap: 10px; flex: none; }
+.consent-actions .btn { margin: 0; }
+.consent-open {
+  font: inherit; font-size: 13px; color: var(--ink-faint); background: none; border: 0;
+  padding: 0; margin-top: 10px; cursor: pointer; text-decoration: underline;
+}
+.consent-open:hover { color: var(--ink); }
+@media (max-width: 720px) {
+  .consent-inner { flex-direction: column; align-items: stretch; gap: 12px; }
+  .consent-actions { justify-content: stretch; }
+  .consent-actions .btn { flex: 1 1 0; }
+}
+
 /* Placeholders that still need a fact from Samir */
 .ph {
   background: #fff5cc; border-bottom: 1px dashed var(--gold);
@@ -306,13 +328,58 @@ p { margin: 0 0 1em; }
 }
 
 /* Language switch — appears only when a second language map exists */
-.lang-switch { display: flex; gap: 6px; margin-left: 4px; }
-.lang-btn {
-  font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 999px;
+.lang-switch { display: flex; align-items: center; margin-left: 4px; }
+.lang-select {
+  font: inherit; font-size: 13px; padding: 6px 26px 6px 10px; border-radius: 999px;
   border: 1px solid var(--line); background: #fff; color: var(--ink-soft); cursor: pointer;
+  appearance: none; -webkit-appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236d7280' stroke-width='1.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center;
 }
-.lang-btn[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-@media (max-width: 960px) { .lang-switch { margin-left: auto; } }
+.lang-select:hover { color: var(--ink); border-color: #cdc7ba; }
+.lang-select:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+@media (max-width: 960px) { .lang-switch { margin-left: auto; margin-right: 10px; } }
+
+/* Right to left: Arabic. Flex and grid rows mirror on their own once direction
+   is set on the html element; the rules below undo the few physical offsets. */
+html[dir="rtl"] body {
+  text-align: right;
+  font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", Arial, sans-serif;
+}
+html[dir="rtl"] .site-nav { margin-left: 0; margin-right: auto; }
+html[dir="rtl"] .header-cta { margin-left: 0; margin-right: 8px; }
+html[dir="rtl"] .lang-switch { margin-left: 0; margin-right: 4px; }
+html[dir="rtl"] .lang-select { padding: 6px 10px 6px 26px; background-position: left 10px center; }
+html[dir="rtl"] .hero-mark { right: auto; left: -170px; }
+html[dir="rtl"] .price-value { text-align: left; }
+html[dir="rtl"] .ticks li { padding-left: 0; padding-right: 24px; }
+html[dir="rtl"] .ticks li::before { left: auto; right: 0; }
+html[dir="rtl"] .steps li { padding: 22px 64px 22px 24px; }
+html[dir="rtl"] .steps li::before { left: auto; right: 22px; }
+html[dir="rtl"] .skip { left: auto; right: -9999px; }
+html[dir="rtl"] .skip:focus { left: auto; right: 12px; }
+html[dir="rtl"] .eyebrow, html[dir="rtl"] .label, html[dir="rtl"] .proof { letter-spacing: 0; }
+@media (max-width: 960px) {
+  html[dir="rtl"] .header-cta { margin-left: 0; margin-right: auto; }
+  html[dir="rtl"] .lang-switch { margin-left: 10px; margin-right: 0; }
+}
+@media (max-width: 620px) {
+  html[dir="rtl"] .hero-mark { right: auto; left: -120px; }
+}
+
+/* Narrow screens: the header has three things to hold, so drop the role line
+   and tighten the button and the switch instead of letting the name wrap. */
+@media (max-width: 620px) {
+  .header-inner { gap: 8px; flex-wrap: wrap; row-gap: 8px; }
+  .brand { gap: 8px; min-width: 0; flex: 1 1 auto; }
+  .brand-text strong { font-size: 14px; white-space: nowrap; }
+  .brand-text span { display: none; }
+  .lang-switch { margin-left: auto; }
+  .header-cta { flex: 0 0 100%; justify-content: center; margin: 0; font-size: 13px; padding: 10px 14px; white-space: nowrap; }
+  .lang-select { font-size: 12px; padding: 5px 22px 5px 8px; background-position: right 7px center; }
+  html[dir="rtl"] .lang-select { padding: 5px 8px 5px 22px; background-position: left 7px center; }
+  html[dir="rtl"] .lang-switch { margin-left: 0; margin-right: auto; }
+}
 
 /* Product logo sprite: 35 tiles, 6 across. Rebuild with tools/sprite.py in the repo notes. */
 .lg-arman-flying-different { background-position: 0% 0%; }

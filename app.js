@@ -1,5 +1,5 @@
 /* Samir Arman site — small runtime.
-   Two jobs: put the order form in place, and switch language when a translation exists.
+   Two jobs: put the order form in place, and switch language.
    No framework, no build step. */
 
 (function () {
@@ -15,7 +15,8 @@
   if (iframe) {
     var src = iframe.getAttribute('data-form-src') || '';
     if (src && src !== PLACEHOLDER) {
-      /* hl=en keeps the form itself in English and left to right, whatever language the visitor's Google account is set to. */
+      /* hl=en keeps the form itself in English and left to right, whatever
+         language the visitor's Google account is set to. */
       var langSrc = src + (src.indexOf('?') > -1 ? '&' : '?') + 'hl=en';
       iframe.setAttribute('src', langSrc);
       if (direct) {
@@ -34,15 +35,14 @@
   }
 
   /* ---------- 2. Language ----------
-     English is written into the HTML. Another language is a key/value map in
-     i18n.js: window.SITE_I18N.ar = { 'hero.title': '...', ... }.
-     Keys are the data-i18n attributes in this page. Add a map, and the switch
-     appears by itself; nothing else has to change. */
+     English is written into the HTML. Every other language is a map in i18n.js.
+     Keys are the data-i18n attributes on this page. */
   var translations = window.SITE_I18N || {};
-  var LANGS = [{ code: 'en', label: 'English' }];
-  Object.keys(translations).forEach(function (code) {
-    var name = (translations[code] && translations[code].__name) || code.toUpperCase();
-    LANGS.push({ code: code, label: name });
+  var ORDER = ['en', 'ar', 'ru', 'es', 'zh', 'pt'];
+  var NAMES = {en: 'English', ar: 'العربية', ru: 'Русский', es: 'Español', zh: '中文', pt: 'Português'};
+
+  var LANGS = ORDER.filter(function (code) {
+    return code === 'en' || !!translations[code];
   });
 
   var nodes = document.querySelectorAll('[data-i18n]');
@@ -50,6 +50,9 @@
   Array.prototype.forEach.call(nodes, function (el) {
     english[el.getAttribute('data-i18n')] = el.textContent;
   });
+  var englishTitle = document.title;
+  var descEl = document.querySelector('meta[name="description"]');
+  var englishDesc = descEl ? descEl.getAttribute('content') : '';
 
   function apply(code) {
     var dict = translations[code] || {};
@@ -65,41 +68,67 @@
     var rtl = !!(dict && dict.__rtl);
     document.documentElement.lang = code;
     document.documentElement.dir = rtl ? 'rtl' : 'ltr';
-    document.title = dict['meta.title'] || english['meta.title'] || document.title;
+    document.title = dict['meta.title'] || englishTitle;
+    if (descEl) descEl.setAttribute('content', dict['meta.description'] || englishDesc);
   }
 
   function fromUrl() {
     var match = /[?&]lang=([a-zA-Z-]+)/.exec(window.location.search);
-    return match ? match[1] : null;
+    return match ? match[1].toLowerCase() : null;
   }
 
-  var stored = null;
-  try { stored = window.localStorage.getItem('site-lang'); } catch (e) {}
-  var start = fromUrl() || stored || 'en';
-  if (!translations[start]) start = 'en';
-  if (start !== 'en') apply(start);
+  function stored() {
+    try { return window.localStorage.getItem('site-lang'); } catch (e) { return null; }
+  }
 
-  /* The switch is only added once there is a second language to switch to. */
+  function fromBrowser() {
+    var list = navigator.languages || [navigator.language || ''];
+    for (var i = 0; i < list.length; i++) {
+      var base = String(list[i]).toLowerCase().split('-')[0];
+      if (LANGS.indexOf(base) > -1) return base;
+    }
+    return 'en';
+  }
+
+  var start = fromUrl();
+  if (!start || LANGS.indexOf(start) === -1) start = stored();
+  if (!start || LANGS.indexOf(start) === -1) start = fromBrowser();
+  if (LANGS.indexOf(start) === -1) start = 'en';
+
+  apply(start);
+
+  /* The switch shows the language you are reading, and changes the page in place. */
   if (LANGS.length > 1) {
-    var nav = document.querySelector('.site-nav') || document.querySelector('.header-inner');
-    var group = document.createElement('div');
-    group.className = 'lang-switch';
-    group.setAttribute('role', 'group');
-    group.setAttribute('aria-label', 'Language');
-    LANGS.forEach(function (lang) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = lang.label;
-      b.className = 'lang-btn';
-      if (lang.code === start) b.setAttribute('aria-current', 'true');
-      b.addEventListener('click', function () {
-        apply(lang.code);
-        try { window.localStorage.setItem('site-lang', lang.code); } catch (e) {}
-        Array.prototype.forEach.call(group.children, function (c) { c.removeAttribute('aria-current'); });
-        b.setAttribute('aria-current', 'true');
-      });
-      group.appendChild(b);
+    var host = document.querySelector('.header-inner') || document.querySelector('.site-header');
+    var nav = document.querySelector('.site-nav');
+    var wrap = document.createElement('div');
+    wrap.className = 'lang-switch';
+
+    var select = document.createElement('select');
+    select.className = 'lang-select';
+    select.setAttribute('aria-label', 'Language');
+    LANGS.forEach(function (code) {
+      var opt = document.createElement('option');
+      opt.value = code;
+      opt.textContent = NAMES[code] || code.toUpperCase();
+      if (code === start) opt.selected = true;
+      select.appendChild(opt);
     });
-    if (nav && nav.parentNode) nav.parentNode.insertBefore(group, nav.nextSibling);
+    select.addEventListener('change', function () {
+      var code = select.value;
+      apply(code);
+      try { window.localStorage.setItem('site-lang', code); } catch (e) {}
+      try {
+        var url = window.location.pathname + window.location.search.replace(/([?&])lang=[^&]*&?/, '$1').replace(/[?&]$/, '') + window.location.hash;
+        window.history.replaceState(null, '', url);
+      } catch (e) {}
+    });
+
+    wrap.appendChild(select);
+    if (nav && nav.parentNode) {
+      nav.parentNode.insertBefore(wrap, nav.nextSibling);
+    } else if (host) {
+      host.appendChild(wrap);
+    }
   }
 })();

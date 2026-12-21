@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Samir Arman, MQL4 and MQL5 developer">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Samir Arman, MetaTrader expert advisors, fixed and finished">
+<meta name="twitter:title" content="Samir Arman — MetaTrader expert advisors, fixed and finished">
 <meta name="twitter:description" content="35 expert advisors on the MQL5 Market, and paid work on your own EA: fixes, changes, descriptions, images.">
 <meta name="twitter:image" content="https://samirarman1333-spec.github.io/samirarman-site/og.jpg">
 <link rel="stylesheet" href="style.css">
@@ -378,10 +378,22 @@
       <a href="https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea" rel="noopener">Forex Factory</a>
     </div>
     <p class="copyright" data-i18n="footer.copy">&copy; 2026 Samir Arman</p>
+    <button type="button" class="consent-open" id="consent-settings" data-i18n="consent.settings">Cookie settings</button>
   </div>
 </footer>
 
+<div class="consent" id="consent" hidden>
+  <div class="wrap consent-inner">
+    <p data-i18n="consent.text">I would like to count visits with Google Analytics, so I know which pages are read. Nothing is loaded or sent until you agree, and you can change your mind at any time.</p>
+    <div class="consent-actions">
+      <button type="button" class="btn btn-primary btn-sm" id="consent-accept" data-i18n="consent.accept">Allow analytics</button>
+      <button type="button" class="btn btn-ghost btn-sm" id="consent-reject" data-i18n="consent.reject">No thanks</button>
+    </div>
+  </div>
+</div>
+
 <script src="i18n.js"></script>
 <script src="app.js"></script>
+<script src="consent.js"></script>
 </body>
 </html>

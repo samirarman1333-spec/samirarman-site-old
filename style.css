@@ -478,6 +478,8 @@ html[dir="rtl"] .eyebrow, html[dir="rtl"] .label, html[dir="rtl"] .proof { lette
 .pay-card{background:var(--card,#fff);border:1px solid var(--line,#e3e3de);border-radius:14px;padding:22px 22px 18px}
 .pay-card h3{margin:0 0 8px;font-size:1.05rem}
 .pay-card p{margin:0 0 14px;line-height:1.6}
+.pay-methods{margin:0 0 14px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.pay-methods li{border:1px solid var(--line,#e3e3de);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.95rem;background:rgba(0,0,0,.03)}
 .pay-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
 .pay-line code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1rem;background:rgba(0,0,0,.05);border:1px solid var(--line,#e3e3de);border-radius:8px;padding:8px 12px;direction:ltr;unicode-bidi:embed;word-break:break-all}
 .pay-card .fineprint{margin:0}

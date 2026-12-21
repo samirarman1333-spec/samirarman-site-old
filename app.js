@@ -58,37 +58,6 @@
     });
   }
 
-  /* ---------- 3. Copy the Skrill address ----------
-     One click, so nobody retypes an address where a typo costs money. */
-  var copyBtn = document.getElementById('copy-skrill');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function () {
-      var value = copyBtn.getAttribute('data-copy') || '';
-      function done() {
-        copyBtn.textContent = t('contact.pay.copied', 'Copied');
-        setTimeout(function () {
-          copyBtn.textContent = t('contact.pay.copy', 'Copy');
-        }, 2000);
-      }
-      function fallback() {
-        var ta = document.createElement('textarea');
-        ta.value = value;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) {}
-        document.body.removeChild(ta);
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(value).then(done, fallback);
-      } else {
-        fallback();
-      }
-    });
-  }
-
   /* ---------- 2. Language ----------
      English is written into the HTML. Every other language is a map in i18n.js.
      Keys are the data-i18n attributes on this page. */

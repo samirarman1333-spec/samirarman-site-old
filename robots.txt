@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://samirarman1333-spec.github.io/samirarman-site/sitemap.xml

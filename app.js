@@ -74,6 +74,11 @@
   Array.prototype.forEach.call(nodes, function (el) {
     english[el.getAttribute('data-i18n')] = el.textContent;
   });
+  var phNodes = document.querySelectorAll('[data-i18n-ph]');
+  var englishPh = {};
+  Array.prototype.forEach.call(phNodes, function (el) {
+    englishPh[el.getAttribute('data-i18n-ph')] = el.getAttribute('placeholder') || '';
+  });
   var englishTitle = document.title;
   var descEl = document.querySelector('meta[name="description"]');
   var englishDesc = descEl ? descEl.getAttribute('content') : '';
@@ -88,6 +93,10 @@
       } else if (english[key] !== undefined) {
         el.textContent = english[key];
       }
+    });
+    Array.prototype.forEach.call(phNodes, function (el) {
+      var pk = el.getAttribute('data-i18n-ph');
+      el.setAttribute('placeholder', dict[pk] || englishPh[pk] || '');
     });
     var rtl = !!(dict && dict.__rtl);
     document.documentElement.lang = code;
@@ -155,6 +164,70 @@
       nav.parentNode.insertBefore(wrap, nav.nextSibling);
     } else if (host) {
       host.appendChild(wrap);
+    }
+  }
+
+  /* ---------- 3. EA filter and name search ----------
+     Indexes the cards already on the page; each one still links to its own
+     page. Nothing is fetched and no card is created here. */
+  var bar = document.getElementById('ea-filter');
+  if (bar) {
+    var cards = [].slice.call(document.querySelectorAll('.box-card'));
+    var chips = [].slice.call(bar.querySelectorAll('.ea-chip'));
+    var search = document.getElementById('ea-search');
+    var count = document.getElementById('ea-count');
+    var restHead = document.getElementById('eas-rest-head');
+    var restNote = document.getElementById('eas-rest-note');
+    var compact = document.querySelector('.box-grid.compact');
+    var active = 'all';
+
+    var refresh = function () {
+      var q = (search && search.value || '').trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function (card) {
+        var tags = card.getAttribute('data-tags') || '';
+        var nameEl = card.querySelector('.box-name');
+        var name = nameEl ? nameEl.textContent.toLowerCase() : '';
+        var ok = (active === 'all' || (' ' + tags + ' ').indexOf(' ' + active + ' ') > -1) &&
+                 (!q || name.indexOf(q) > -1);
+        card.classList.toggle('is-hidden', !ok);
+        if (ok) shown++;
+      });
+      if (count) count.textContent = shown + ' / ' + cards.length;
+      var restShown = true;
+      if (compact) {
+        restShown = [].slice.call(compact.querySelectorAll('.box-card')).some(function (card) {
+          return !card.classList.contains('is-hidden');
+        });
+      }
+      if (restHead) restHead.hidden = !restShown;
+      if (restNote) restNote.hidden = !restShown;
+    };
+
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        active = chip.getAttribute('data-filter') || 'all';
+        chips.forEach(function (other) {
+          var on = other === chip;
+          other.classList.toggle('is-on', on);
+          other.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        refresh();
+      });
+    });
+    if (search) search.addEventListener('input', refresh);
+    refresh();
+  }
+
+  /* ---------- 4. Floating Telegram button ----------
+     Lift it above the cookie bar while that bar is open. */
+  var fab = document.getElementById('tg-fab');
+  var consentBar = document.getElementById('consent');
+  if (fab && consentBar) {
+    var lift = function () { fab.classList.toggle('is-raised', !consentBar.hidden); };
+    lift();
+    if (window.MutationObserver) {
+      new MutationObserver(lift).observe(consentBar, {attributes: true, attributeFilter: ['hidden']});
     }
   }
 })();

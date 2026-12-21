@@ -560,3 +560,27 @@ html[dir="rtl"] .tier-note{text-align:right}
 .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:900px){.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.grid-3{grid-template-columns:1fr}}
+
+/* EA filter + search (main page) */
+.ea-filter{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:22px 0 4px}
+.ea-filter-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ea-chip{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);
+  font:inherit;font-size:14px;font-weight:600;line-height:1;padding:9px 14px;border-radius:999px;cursor:pointer}
+.ea-chip:hover{border-color:var(--teal);color:var(--teal)}
+.ea-chip.is-on{background:var(--teal);border-color:var(--teal);color:#fff}
+.ea-search{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:180px}
+.ea-search-label{font-size:14px;color:var(--ink-faint);white-space:nowrap}
+.ea-search input{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.ea-search input:focus{outline:2px solid var(--teal);outline-offset:1px}
+.ea-count{margin:0;font-size:13px;color:var(--ink-faint);font-variant-numeric:tabular-nums}
+.box-card.is-hidden{display:none!important}
+html[dir="rtl"] .ea-count{margin-inline-start:auto}
+
+/* Floating Telegram button */
+.tg-fab{position:fixed;inset-inline-end:18px;bottom:18px;z-index:70;display:inline-flex;align-items:center;gap:9px;
+  padding:12px 18px;border-radius:999px;background:#229ED9;color:#fff;font-weight:700;font-size:15px;
+  text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.tg-fab:hover,.tg-fab:focus{background:#1b8ec2;color:#fff}
+.tg-fab.is-raised{bottom:112px}
+@media (max-width:620px){.tg-fab{padding:11px 15px;font-size:14px;inset-inline-end:14px;bottom:14px}
+  .tg-fab.is-raised{bottom:150px}.ea-search{flex-basis:100%}}

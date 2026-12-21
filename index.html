@@ -130,8 +130,23 @@
       <h2 data-i18n="eas.title">My expert advisors</h2>
       <p class="section-lede" data-i18n="eas.lede">I publish on the MQL5 Market. Buying there means the licence, the activation limit and the reviews are handled by MQL5, and most of these can be rented by the month before you buy.</p>
       <p class="section-lede" data-i18n="eas.picks">These ten are my own picks as the developer, and some of the other EAs may suit you better.</p>
+      <div class="ea-filter" id="ea-filter">
+        <div class="ea-filter-chips" role="group" aria-label="Filter by platform and style">
+          <button type="button" class="ea-chip is-on" data-filter="all" aria-pressed="true" data-i18n="eas.filter.all">All</button>
+          <button type="button" class="ea-chip" data-filter="mt4" aria-pressed="false">MT4</button>
+          <button type="button" class="ea-chip" data-filter="mt5" aria-pressed="false">MT5</button>
+          <button type="button" class="ea-chip" data-filter="gold" aria-pressed="false" data-i18n="eas.filter.gold">Gold</button>
+          <button type="button" class="ea-chip" data-filter="hedging" aria-pressed="false" data-i18n="eas.filter.hedging">Hedging &amp; Grid</button>
+          <button type="button" class="ea-chip" data-filter="trend" aria-pressed="false" data-i18n="eas.filter.trend">Trend &amp; Breakout</button>
+        </div>
+        <label class="ea-search">
+          <span class="ea-search-label" data-i18n="eas.filter.search">Search by name</span>
+          <input type="search" id="ea-search" autocomplete="off" placeholder="Type a name" data-i18n-ph="eas.filter.ph">
+        </label>
+        <p class="ea-count" id="ea-count" aria-live="polite"></p>
+      </div>
       <div class="box-grid">
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 hedging">
             <a class="box" href="https://www.mql5.com/en/market/product/37433" target="_blank" rel="noopener" aria-label="Hedging Forex EA1 on MQL5">
               <span class="box-face">
                 <span class="box-name">Hedging Forex EA1</span>
@@ -142,7 +157,7 @@
             <p class="box-desc">Hedging Forex EA1 is an automated trading system developed for MetaTrader 4 (MT4). It combines hedging, grid-based position management, and configurable recovery logic to…</p>
             <p class="box-meta"><a class="box-details" href="ea/hedging-forex-ea1.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 hedging">
             <a class="box" href="https://www.mql5.com/en/market/product/38336" target="_blank" rel="noopener" aria-label="Hedging Forex EA4 on MQL5">
               <span class="box-face">
                 <span class="box-name">Hedging Forex EA4</span>
@@ -153,7 +168,7 @@
             <p class="box-desc">Hedging Forex EA4 is an Expert Advisor for MetaTrader 4 that opens a Buy and a Sell position at the same time. It then manages the pair with a fixed profit step and a lot…</p>
             <p class="box-meta"><a class="box-details" href="ea/hedging-forex-ea4.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 hedging">
             <a class="box" href="https://www.mql5.com/en/market/product/58170" target="_blank" rel="noopener" aria-label="The king Hedging Forex on MQL5">
               <span class="box-face">
                 <span class="box-name">The king Hedging Forex</span>
@@ -164,7 +179,7 @@
             <p class="box-desc">The King Hedging Forex is an Expert Advisor for MetaTrader 4 that works the market through a structured hedging and grid recovery method. It opens Buy and Sell positions…</p>
             <p class="box-meta"><a class="box-details" href="ea/the-king-hedging-forex.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4">
             <a class="box" href="https://www.mql5.com/en/market/product/92363" target="_blank" rel="noopener" aria-label="Ninja Forex EA on MQL5">
               <span class="box-face">
                 <span class="box-name">Ninja Forex EA</span>
@@ -175,7 +190,7 @@
             <p class="box-desc">Ninja Forex EA is an Expert Advisor for MetaTrader 4 that combines multi-indicator analysis, price level tracking and basket trade management. It has two operating modes, and…</p>
             <p class="box-meta"><a class="box-details" href="ea/ninja-forex-ea.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4">
             <a class="box" href="https://www.mql5.com/en/market/product/77914" target="_blank" rel="noopener" aria-label="Forex Safety on MQL5">
               <span class="box-face">
                 <span class="box-name">Forex Safety</span>
@@ -186,7 +201,7 @@
             <p class="box-desc">Forex Safety is an Expert Advisor for MetaTrader 4 that trades Gold (XAUUSD) on the M5 chart and also works on the major currency pairs. Its purpose is to stop a grid from…</p>
             <p class="box-meta"><a class="box-details" href="ea/forex-safety.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt5 gold hedging trend">
             <a class="box" href="https://www.mql5.com/en/market/product/160963" target="_blank" rel="noopener" aria-label="Golden Gap Zone Recovery on MQL5">
               <span class="box-face">
                 <span class="box-name">Golden Gap Zone Recovery</span>
@@ -197,7 +212,7 @@
             <p class="box-desc">Golden Gap Zone Recovery EA is an Expert Advisor for MetaTrader 5 that trades Gold against the US Dollar (XAUUSD) on the M5 timeframe. It looks for price gaps, waits for…</p>
             <p class="box-meta"><a class="box-details" href="ea/golden-gap-zone-recovery.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt5 hedging">
             <a class="box" href="https://www.mql5.com/en/market/product/186707" target="_blank" rel="noopener" aria-label="Smart Hedging Armor Mt5 on MQL5">
               <span class="box-face">
                 <span class="box-name">Smart Hedging Armor Mt5</span>
@@ -208,7 +223,7 @@
             <p class="box-desc">Smart Hedging Armor is an Expert Advisor for MetaTrader 5 that manages a hedging basket. It holds Buy and Sell positions at the same time, and instead of waiting for every…</p>
             <p class="box-meta"><a class="box-details" href="ea/smart-hedging-armor-mt5.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt5 hedging">
             <a class="box" href="https://www.mql5.com/en/market/product/169576" target="_blank" rel="noopener" aria-label="Hedging Forex EA1 MT5 AR on MQL5">
               <span class="box-face">
                 <span class="box-name">Hedging Forex EA1 MT5 AR</span>
@@ -219,7 +234,7 @@
             <p class="box-desc">Hedging Forex EA1 MT5 AR is the MetaTrader 5 version of Hedging Forex EA1. The trading logic is the same as on MT4: an initial entry, a hedging and grid layer when the market…</p>
             <p class="box-meta"><a class="box-details" href="ea/hedging-forex-ea1-mt5-ar.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 trend">
             <a class="box" href="https://www.mql5.com/en/market/product/92625" target="_blank" rel="noopener" aria-label="Arman Flying EA X3 on MQL5">
               <span class="box-face">
                 <span class="box-name">Arman Flying EA X3</span>
@@ -230,7 +245,7 @@
             <p class="box-desc">Arman Flying EA X3 is an Expert Advisor for MetaTrader 4 that works with pending orders kept close to the current price. As the market moves, the pending orders move with it…</p>
             <p class="box-meta"><a class="box-details" href="ea/arman-flying-ea-x3.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt5 gold trend">
             <a class="box" href="https://www.mql5.com/en/market/product/160392" target="_blank" rel="noopener" aria-label="Gold Gap Trading EA on MQL5">
               <span class="box-face">
                 <span class="box-name">Gold Gap Trading EA</span>
@@ -244,10 +259,10 @@
       </div>
 
       <div class="all-eas">
-        <h3 data-i18n="eas.rest.title">The rest of my EAs</h3>
-        <p class="fineprint" data-i18n="eas.rest.note">All 35 are on the MQL5 Market. Each price is the current price on MQL5 and can change; the product page is the one that counts.</p>
+        <h3 id="eas-rest-head" data-i18n="eas.rest.title">The rest of my EAs</h3>
+        <p class="fineprint" id="eas-rest-note" data-i18n="eas.rest.note">All 35 are on the MQL5 Market. Each price is the current price on MQL5 and can change; the product page is the one that counts.</p>
         <div class="box-grid compact">
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4">
             <a class="box" href="https://www.mql5.com/en/market/product/73528" target="_blank" rel="noopener" aria-label="MoSalah EA on MQL5">
               <span class="box-face">
                 <span class="box-name">MoSalah EA</span>
@@ -258,7 +273,7 @@
             <p class="box-desc">MoSalah EA is an Expert Advisor for MetaTrader 4 that trades with the prevailing trend and uses dynamic daily Fibonacci levels as its entry reference. It combines price…</p>
             <p class="box-meta"><a class="box-details" href="ea/mosalah-ea.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4">
             <a class="box" href="https://www.mql5.com/en/market/product/78655" target="_blank" rel="noopener" aria-label="Forex Safety EA2 on MQL5">
               <span class="box-face">
                 <span class="box-name">Forex Safety EA2</span>
@@ -269,7 +284,7 @@
             <p class="box-desc">Forex Safety EA2 is an Expert Advisor for MetaTrader 4 that trades strong momentum with a pair of pending breakout orders. It uses the ADX indicator to decide when the market…</p>
             <p class="box-meta"><a class="box-details" href="ea/forex-safety-ea2.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt5 hedging">
             <a class="box" href="https://www.mql5.com/en/market/product/175501" target="_blank" rel="noopener" aria-label="The king Hedging Forex 2R Mt5 on MQL5">
               <span class="box-face">
                 <span class="box-name">The king Hedging Forex 2R Mt5</span>
@@ -280,7 +295,7 @@
             <p class="box-desc">The King Hedging Forex 2R is an Expert Advisor for MetaTrader 5 that opens a Buy and a Sell at the same time and aims at a profit target of 20 points on each side. When a…</p>
             <p class="box-meta"><a class="box-details" href="ea/the-king-hedging-forex-2r-mt5.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt5 gold trend">
             <a class="box" href="https://www.mql5.com/en/market/product/160732" target="_blank" rel="noopener" aria-label="Golden Gap Hunter on MQL5">
               <span class="box-face">
                 <span class="box-name">Golden Gap Hunter</span>
@@ -291,7 +306,7 @@
             <p class="box-desc">Golden Gap Hunter is an Expert Advisor for XAUUSD that combines gap theory with a moving average trend filter, and it manages the trades with a tiered grid that closes in…</p>
             <p class="box-meta"><a class="box-details" href="ea/golden-gap-hunter.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 hedging">
             <a class="box" href="https://www.mql5.com/en/market/product/138526" target="_blank" rel="noopener" aria-label="Recovery Zone EA5 on MQL5">
               <span class="box-face">
                 <span class="box-name">Recovery Zone EA5</span>
@@ -302,7 +317,7 @@
             <p class="box-desc">Recovery Zone EA5 is an Expert Advisor for MetaTrader 4 that filters the market with several indicators before it takes a trade, then manages any position that goes against…</p>
             <p class="box-meta"><a class="box-details" href="ea/recovery-zone-ea5.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt5 gold trend">
             <a class="box" href="https://www.mql5.com/en/market/product/203003" target="_blank" rel="noopener" aria-label="Arman Gold Sniper MT5 on MQL5">
               <span class="box-face">
                 <span class="box-name">Arman Gold Sniper MT5</span>
@@ -313,7 +328,7 @@
             <p class="box-desc">Arman Gold Sniper MT5 is an Expert Advisor for MetaTrader 5 that trades Gold against the US Dollar (XAUUSD). It combines the SuperTrend indicator with ATR, an ADX…</p>
             <p class="box-meta"><a class="box-details" href="ea/arman-gold-sniper-mt5.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 hedging">
             <a class="box" href="https://www.mql5.com/en/market/product/139972" target="_blank" rel="noopener" aria-label="The Top king Hedging Forex on MQL5">
               <span class="box-face">
                 <span class="box-name">The Top king Hedging Forex</span>
@@ -324,7 +339,7 @@
             <p class="box-desc">The Top King Hedging Forex is an Expert Advisor for MetaTrader 4 that waits for a strong price movement, then trades while the market settles into a range after that move. It…</p>
             <p class="box-meta"><a class="box-details" href="ea/the-top-king-hedging-forex.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 hedging">
             <a class="box" href="https://www.mql5.com/en/market/product/139034" target="_blank" rel="noopener" aria-label="The king Hedging Forex 2R on MQL5">
               <span class="box-face">
                 <span class="box-name">The king Hedging Forex 2R</span>
@@ -335,7 +350,7 @@
             <p class="box-desc">The King Hedging Forex 2R is an Expert Advisor for MetaTrader 4 that opens a Buy and a Sell at the same time and aims at a profit target of 20 points on each side. When a…</p>
             <p class="box-meta"><a class="box-details" href="ea/the-king-hedging-forex-2r.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 trend">
             <a class="box" href="https://www.mql5.com/en/market/product/115993" target="_blank" rel="noopener" aria-label="Arman Flying Different on MQL5">
               <span class="box-face">
                 <span class="box-name">Arman Flying Different</span>
@@ -346,7 +361,7 @@
             <p class="box-desc">Arman Flying Different is an Expert Advisor for MetaTrader 4 that trades with pending orders which follow the market. Instead of entering at a fixed level, the EA keeps its…</p>
             <p class="box-meta"><a class="box-details" href="ea/arman-flying-different.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 gold hedging">
             <a class="box" href="https://www.mql5.com/en/market/product/174088" target="_blank" rel="noopener" aria-label="Gold Hedging EA on MQL5">
               <span class="box-face">
                 <span class="box-name">Gold Hedging EA</span>
@@ -357,7 +372,7 @@
             <p class="box-desc">Gold Hedging EA is an automated trading system for MetaTrader 4 built for XAUUSD. It combines a trend-direction entry with a hedging and grid recovery layer, and it manages…</p>
             <p class="box-meta"><a class="box-details" href="ea/gold-hedging-ea.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4">
             <a class="box" href="https://www.mql5.com/en/market/product/164397" target="_blank" rel="noopener" aria-label="Forex Dream X on MQL5">
               <span class="box-face">
                 <span class="box-name">Forex Dream X</span>
@@ -368,7 +383,7 @@
             <p class="box-desc">Forex Dream X V3.00 is an automated trend-following Expert Advisor for MetaTrader 4, designed to identify market direction and capture potential momentum movements using a…</p>
             <p class="box-meta"><a class="box-details" href="ea/forex-dream-x.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 trend">
             <a class="box" href="https://www.mql5.com/en/market/product/147896" target="_blank" rel="noopener" aria-label="Smart Pending Breakout EA on MQL5">
               <span class="box-face">
                 <span class="box-name">Smart Pending Breakout EA</span>
@@ -379,7 +394,7 @@
             <p class="box-desc">Smart Pending Breakout EA is an Expert Advisor for MetaTrader 4 that trades breakouts with pending stop orders. It reads market direction from moving averages and supporting…</p>
             <p class="box-meta"><a class="box-details" href="ea/smart-pending-breakout-ea.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 gold">
             <a class="box" href="https://www.mql5.com/en/market/product/168758" target="_blank" rel="noopener" aria-label="Gold Smart EA X2 on MQL5">
               <span class="box-face">
                 <span class="box-name">Gold Smart EA X2</span>
@@ -390,7 +405,7 @@
             <p class="box-desc">Gold Smart EA X2 is an Expert Advisor for MetaTrader 4 that trades XAUUSD only. It reads the relationship between gold and three major pairs, AUDUSD, USDCAD and USDCHF, to…</p>
             <p class="box-meta"><a class="box-details" href="ea/gold-smart-ea-x2.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4">
             <a class="box" href="https://www.mql5.com/en/market/product/152409" target="_blank" rel="noopener" aria-label="Currency Strength Master EA on MQL5">
               <span class="box-face">
                 <span class="box-name">Currency Strength Master EA</span>
@@ -401,7 +416,7 @@
             <p class="box-desc">Currency Strength Master EA is an Expert Advisor for MetaTrader 4 that runs on one chart and analyses 28 currency pairs internally. It measures the strength of the eight…</p>
             <p class="box-meta"><a class="box-details" href="ea/currency-strength-master-ea.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 hedging trend">
             <a class="box" href="https://www.mql5.com/en/market/product/164736" target="_blank" rel="noopener" aria-label="Arman Flying Martingale on MQL5">
               <span class="box-face">
                 <span class="box-name">Arman Flying Martingale</span>
@@ -412,7 +427,7 @@
             <p class="box-desc">Arman Flying Martingale is an Expert Advisor for MetaTrader 4 that uses a martingale recovery only when the trend filters agree. It is not a grid that opens positions at any…</p>
             <p class="box-meta"><a class="box-details" href="ea/arman-flying-martingale.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 gold hedging">
             <a class="box" href="https://www.mql5.com/en/market/product/194659" target="_blank" rel="noopener" aria-label="XAU Smart Grid Pro on MQL5">
               <span class="box-face">
                 <span class="box-name">XAU Smart Grid Pro</span>
@@ -423,7 +438,7 @@
             <p class="box-desc">XAU Smart Grid Pro is an Expert Advisor for MetaTrader 4 that trades Gold (XAUUSD) with a recovery grid, but only when the market is trending. Traditional grids open orders…</p>
             <p class="box-meta"><a class="box-details" href="ea/xau-smart-grid-pro.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 hedging">
             <a class="box" href="https://www.mql5.com/en/market/product/186397" target="_blank" rel="noopener" aria-label="Smart Hedging Armor on MQL5">
               <span class="box-face">
                 <span class="box-name">Smart Hedging Armor</span>
@@ -434,7 +449,7 @@
             <p class="box-desc">Smart Hedging Armor is an advanced two-sided hedging and basket-management Expert Advisor designed for MetaTrader 4.</p>
             <p class="box-meta"><a class="box-details" href="ea/smart-hedging-armor.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 gold">
             <a class="box" href="https://www.mql5.com/en/market/product/174309" target="_blank" rel="noopener" aria-label="Gold Synergy Pro on MQL5">
               <span class="box-face">
                 <span class="box-name">Gold Synergy Pro</span>
@@ -445,7 +460,7 @@
             <p class="box-desc">Gold Synergy Pro is an Expert Advisor for MetaTrader 4 that trades XAUUSD. Instead of reading gold alone, it builds a picture of US Dollar strength from seven major pairs and…</p>
             <p class="box-meta"><a class="box-details" href="ea/gold-synergy-pro.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 hedging">
             <a class="box" href="https://www.mql5.com/en/market/product/143392" target="_blank" rel="noopener" aria-label="Smart Counter Grid Pro on MQL5">
               <span class="box-face">
                 <span class="box-name">Smart Counter Grid Pro</span>
@@ -456,7 +471,7 @@
             <p class="box-desc">Smart Counter Grid Pro is an Expert Advisor for MetaTrader 4 that trades against the main trend to catch pullbacks and reversals. When the market moves against the first…</p>
             <p class="box-meta"><a class="box-details" href="ea/smart-counter-grid-pro.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 gold hedging">
             <a class="box" href="https://www.mql5.com/en/market/product/201949" target="_blank" rel="noopener" aria-label="Hedge Gold Smart Arman on MQL5">
               <span class="box-face">
                 <span class="box-name">Hedge Gold Smart Arman</span>
@@ -467,7 +482,7 @@
             <p class="box-desc">Hedge Gold Smart Arman is an automated hedging Expert Advisor developed for MetaTrader 4 (MT4). It combines technical indicators, volatility analysis, and automated trade…</p>
             <p class="box-meta"><a class="box-details" href="ea/hedge-gold-smart-arman.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 trend">
             <a class="box" href="https://www.mql5.com/en/market/product/163936" target="_blank" rel="noopener" aria-label="Market Pressure Sensor Pro on MQL5">
               <span class="box-face">
                 <span class="box-name">Market Pressure Sensor Pro</span>
@@ -478,7 +493,7 @@
             <p class="box-desc">Market Pressure Sensor Pro is an automated Expert Advisor for MetaTrader 4. It monitors real-time price action and volatility to judge whether a strong bullish or bearish…</p>
             <p class="box-meta"><a class="box-details" href="ea/market-pressure-sensor-pro.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 gold trend">
             <a class="box" href="https://www.mql5.com/en/market/product/202416" target="_blank" rel="noopener" aria-label="Arman Gold Sniper on MQL5">
               <span class="box-face">
                 <span class="box-name">Arman Gold Sniper</span>
@@ -489,7 +504,7 @@
             <p class="box-desc">Arman Gold Sniper is an Expert Advisor for MetaTrader 4 that trades Gold against the US Dollar (XAUUSD). It combines the SuperTrend indicator with ATR, an ADX trend-strength…</p>
             <p class="box-meta"><a class="box-details" href="ea/arman-gold-sniper.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 gold hedging">
             <a class="box" href="https://www.mql5.com/en/market/product/191070" target="_blank" rel="noopener" aria-label="Gold Martingale Smart EA on MQL5">
               <span class="box-face">
                 <span class="box-name">Gold Martingale Smart EA</span>
@@ -500,7 +515,7 @@
             <p class="box-desc">Gold Martingale Smart EA is a fully automated Expert Advisor that trades with the trend. It is calibrated for the volatility of Gold (XAUUSD), and it also runs on the major…</p>
             <p class="box-meta"><a class="box-details" href="ea/gold-martingale-smart-ea.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4 gold trend">
             <a class="box" href="https://www.mql5.com/en/market/product/186046" target="_blank" rel="noopener" aria-label="XAU Smart Trend EA X1 on MQL5">
               <span class="box-face">
                 <span class="box-name">XAU Smart Trend EA X1</span>
@@ -511,7 +526,7 @@
             <p class="box-desc">XAU Smart Trend EA X1 is a fully automated Expert Advisor for XAUUSD (Gold) on the MT4 platform. It combines ZigZag swing detection, price action analysis and a grid recovery…</p>
             <p class="box-meta"><a class="box-details" href="ea/xau-smart-trend-ea-x1.html" data-i18n="eas.details">Details</a></p>
           </article>
-          <article class="box-card">
+          <article class="box-card" data-tags="mt4">
             <a class="box" href="https://www.mql5.com/en/market/product/215405" target="_blank" rel="noopener" aria-label="Btc Usd Smart Ea X1 on MQL5">
               <span class="box-face">
                 <span class="box-name">Btc Usd Smart Ea X1</span>
@@ -530,7 +545,7 @@
   <section class="section" id="broker">
     <div class="wrap broker-inner">
       <figure class="broker-art">
-        <img src="exness-logo.jpg" alt="Exness" width="1920" height="1080" decoding="async">
+        <img src="exness-logo.jpg" alt="Exness" width="1920" height="1080" loading="lazy" decoding="async">
       </figure>
       <div class="broker-copy">
         <p class="eyebrow">Exness</p>
@@ -686,7 +701,7 @@
           </div>
         </form>
         <iframe name="form-sink" id="form-sink" title="" aria-hidden="true" tabindex="-1"></iframe>
-        <p class="fineprint"><span data-i18n="form.privacy">Your details are used only to answer this request.</span> <span data-i18n="form.fallback1">If the form does not work,</span> <a id="form-direct" href="https://docs.google.com/forms/d/e/1FAIpQLSex-rHz9wVIpvZYLrfoKtQmqa8aR81amd-yMmXAmvuY5u8dWQ/viewform" rel="noopener" target="_blank" data-i18n="form.fallback2">use the Google Form instead</a>.</p>
+        <p class="fineprint"><span data-i18n="form.privacy">Your details are used only to answer this request.</span> <span data-i18n="form.fallback1">If the form does not work,</span> <a id="form-direct" href="https://t.me/SamirArman" rel="noopener" target="_blank" data-i18n="form.fallback2">message me on Telegram</a>.</p>
       </div>
     </div>
   </section>
@@ -740,6 +755,11 @@
     <button type="button" class="consent-open" id="consent-settings" data-i18n="consent.settings">Cookie settings</button>
   </div>
 </footer>
+
+<a class="tg-fab" id="tg-fab" href="https://t.me/SamirArman" target="_blank" rel="noopener" aria-label="Telegram">
+  <svg class="tg-fab-icon" viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path fill="currentColor" d="M21.9 4.3 18.8 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.4 12.6l-4.8-1.5c-1-.3-1-1 .2-1.5l18.8-7.3c.9-.3 1.6.2 1.3 2z"/></svg>
+  <span>Telegram</span>
+</a>
 
 <div class="consent" id="consent" hidden>
   <div class="wrap consent-inner">

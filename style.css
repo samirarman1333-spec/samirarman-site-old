@@ -58,11 +58,10 @@ p { margin: 0 0 1em; }
 }
 .header-inner { display: flex; align-items: center; gap: 20px; min-height: 68px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+/* Pharaoh mask brand mark: a small circular emblem, no shadow, no gradient. */
 .brand-mark {
-  width: 38px; height: 38px; border-radius: 10px;
-  background: var(--ink); color: #fff;
-  display: grid; place-items: center;
-  font-family: var(--mono); font-size: 13px; letter-spacing: .06em;
+  width: 28px; height: 28px; border-radius: 50%;
+  display: block; flex: none; object-fit: cover;
 }
 .brand-text { display: flex; flex-direction: column; line-height: 1.2; }
 .brand-text strong { font-size: 15px; }
@@ -89,8 +88,14 @@ p { margin: 0 0 1em; }
 .btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
 
 /* Hero */
-.hero { padding: 76px 0 44px; background: linear-gradient(180deg, var(--sand), #fff 90%); }
-.hero-inner { max-width: 860px; }
+.hero { position: relative; overflow: hidden; padding: 76px 0 44px; background: linear-gradient(180deg, var(--sand), #fff 90%); }
+/* Same mask, very faint and large, behind the hero text. Sits under the copy. */
+.hero-mark {
+  position: absolute; right: -170px; top: 50%; transform: translateY(-50%);
+  width: 560px; height: auto; opacity: .035;
+  pointer-events: none; user-select: none; z-index: 0;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 860px; }
 .eyebrow {
   font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
   color: var(--teal-dark); margin-bottom: 14px;
@@ -186,18 +191,24 @@ p { margin: 0 0 1em; }
   font-size: 15px;
 }
 .ea-list li {
-  display: flex; align-items: center; gap: 10px;
+  display: grid; grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: center; gap: 10px;
   padding: 6px 0; border-bottom: 1px solid var(--line);
 }
-.ea-list li a { flex: 1; }
+.ea-list li a { min-width: 0; }
 .ea-list li span { font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); }
 .ea-thumb {
-  width: 30px; height: 30px; border-radius: 6px; flex: none;
+  width: 30px; height: 30px; border-radius: 6px; justify-self: start;
   border: 1px solid var(--line);
   background-image: url(logos.webp); background-repeat: no-repeat;
   background-size: 600% 600%; background-color: #0f1414;
 }
 .ea-thumb-none { background: #f1eee7; border-style: dashed; }
+/* Real product covers, where a full-size one exists: a 54x30 banner in the same slot. */
+.ea-thumb-wide {
+  width: 54px; height: 30px; justify-self: stretch;
+  background-size: cover; background-position: center; background-color: #0f1414;
+}
 
 /* Note block */
 .note {
@@ -230,10 +241,11 @@ p { margin: 0 0 1em; }
 .about-inner { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: start; }
 .about-links { display: flex; gap: 18px; list-style: none; margin: 20px 0 0; padding: 0; font-size: 15px; }
 .about-photo {
-  aspect-ratio: 4 / 5; border-radius: var(--radius); border: 1px dashed #cfc9bd;
-  background: repeating-linear-gradient(135deg, #fbfaf7, #fbfaf7 10px, #f4f1ea 10px, #f4f1ea 20px);
-  display: grid; place-items: center; text-align: center;
-  color: var(--ink-faint); font-size: 13px; font-family: var(--mono); line-height: 1.6;
+  margin: 0; aspect-ratio: 4 / 5; border-radius: var(--radius);
+  overflow: hidden; background: #f1eee7;
+}
+.about-photo img {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%;
 }
 
 /* FAQ */
@@ -278,6 +290,8 @@ p { margin: 0 0 1em; }
   .request-form iframe { height: 2350px; }
   .section { padding: 48px 0; }
   .hero { padding: 48px 0 32px; }
+  .hero-mark { width: 340px; right: -120px; opacity: .05; }
+  .brand-mark { width: 26px; height: 26px; }
   .wrap { padding: 0 18px; }
   .grid-2, .grid-4, .ea-grid, .steps, .ea-list { grid-template-columns: 1fr; }
   .price-row { grid-template-columns: 1fr auto; gap: 4px 16px; padding: 14px 18px; }
@@ -336,3 +350,10 @@ p { margin: 0 0 1em; }
 .lg-the-top-king-hedging-forex { background-position: 40% 100%; }
 .lg-xau-smart-grid-pro { background-position: 60% 100%; }
 .lg-xau-smart-trend-ea-x1 { background-position: 80% 100%; }
+
+/* Cover thumbnails for the products that have real art (see tools/covers.py). */
+.cover-ninja-forex-ea { background-image: url(cover-ninja-forex-ea.webp); }
+.cover-smart-counter-grid-pro { background-image: url(cover-smart-counter-grid-pro.webp); }
+.cover-smart-hedging-armor { background-image: url(cover-smart-hedging-armor.webp); }
+.cover-btc-usd-smart-ea-x1 { background-image: url(cover-btc-usd-smart-ea-x1.webp); }
+.cover-forex-dream-x { background-image: url(cover-forex-dream-x.webp); }

@@ -20,7 +20,8 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth;
+  scroll-padding-top: 84px; }
 
 body {
   margin: 0;
@@ -191,11 +192,12 @@ p { margin: 0 0 1em; }
   font-size: 15px;
 }
 .ea-list li {
-  display: grid; grid-template-columns: 54px minmax(0, 1fr) auto;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center; gap: 10px;
   padding: 6px 0; border-bottom: 1px solid var(--line);
 }
 .ea-list li a { min-width: 0; }
+.ea-list li .ea-price { font-family: inherit; font-size: 13px; color: var(--ink); font-weight: 700; justify-self: end; margin-inline-start: 0; }
 .ea-list li span { font-family: var(--mono); font-size: 11.5px; color: var(--ink-faint); }
 .ea-thumb {
   width: 30px; height: 30px; border-radius: 6px; justify-self: start;
@@ -315,6 +317,7 @@ p { margin: 0 0 1em; }
 #form-sink { display: none; width: 0; height: 0; border: 0; }
 html[dir="rtl"] .hp { left: auto; right: -9999px; }
 @media (max-width: 620px) {
+  html { scroll-padding-top: 124px; }
   .form-grid { grid-template-columns: 1fr; }
   .form-card { padding: 18px; }
 }
@@ -492,3 +495,6 @@ html[dir="rtl"] .eyebrow, html[dir="rtl"] .label, html[dir="rtl"] .proof { lette
 .tg-link{display:inline-block;font-weight:700;color:#0f5c46;text-decoration:none;border-bottom:2px solid rgba(15,92,70,.25);padding-bottom:2px}
 .tg-link:hover{border-bottom-color:#0f5c46}
 .pay-card-wide{max-width:640px}
+.ea-card-plain .ea-body{padding-top:18px}
+.ea-price{font-weight:700;color:#0f5c46;direction:ltr;unicode-bidi:embed}
+.ea-list .ea-price{margin-inline-start:8px;font-size:.9rem}

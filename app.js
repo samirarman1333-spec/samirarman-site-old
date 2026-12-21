@@ -53,7 +53,7 @@
       }
 
       if (sinkEl) sinkEl.onload = function () { settle(true); };
-      setTimeout(function () { settle(false); }, 15000);
+      setTimeout(function () { settle(false); }, 8000);
       formEl.submit();
     });
   }

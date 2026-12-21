@@ -53,7 +53,7 @@
       <h1 data-i18n="hero.title">I build, fix and finish MetaTrader expert advisors.</h1>
       <p class="lede" data-i18n="hero.lede">I am Samir Arman. I have published 35 expert advisors on the MQL5 Market, in MQL4 and MQL5. If your EA is broken, half-finished, or needs a listing that sells it, send it to me.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#eas" data-i18n="hero.cta1">See my EAs on MQL5</a>
+        <a class="btn btn-primary" href="#eas" data-i18n="hero.cta1">See my EAs</a>
         <a class="btn btn-ghost" href="#request" data-i18n="hero.cta2">Get your EA fixed</a>
       </div>
       <p class="hero-note" data-i18n="hero.note">Replies within one working day. Arabic and English.</p>
@@ -100,7 +100,7 @@
   <section class="section section-alt" id="prices">
     <div class="wrap">
       <h2 data-i18n="prices.title">Prices</h2>
-      <p class="section-lede" data-i18n="prices.lede">Every price is for the work described. If a job turns out bigger than that, I tell you the new price before I continue, and you can stop there. If I cannot fix it, you pay nothing. One round of changes is included in each price.</p>
+      <p class="section-lede" data-i18n="prices.lede">Every price is for the work described. If a job turns out bigger than that, I tell you the new price before I continue, and you can stop there. If I cannot fix the fault we agreed on, you pay nothing for that job. One round of changes is included in each price; anything beyond that is quoted before I start.</p>
       <div class="price-table" role="table" aria-label="Price list">
         <div class="price-row price-head" role="row">
           <span role="columnheader" data-i18n="prices.col.work">The work</span>
@@ -142,136 +142,114 @@
     </div>
   </section>
 
-  <section class="section" id="eas">
+    <section class="section" id="eas">
     <div class="wrap">
       <h2 data-i18n="eas.title">My expert advisors</h2>
       <p class="section-lede" data-i18n="eas.lede">I publish on the MQL5 Market. Buying there means the licence, the activation limit and the reviews are handled by MQL5, and most of these can be rented by the month before you buy.</p>
+      <p class="section-lede" data-i18n="eas.picks">These ten are my own picks as the developer, and some of the other EAs may suit you better.</p>
       <div class="grid grid-4 ea-grid">
-        <article class="ea-card">
-          <div class="ea-plate"><span class="ea-logo lg-hedging-forex-ea1" role="img" aria-label="Hedging Forex EA1 logo"></span></div>
+        <article class="ea-card ea-card-plain">
           <div class="ea-body">
-            <p class="ea-meta"><span class="chip">MT4</span></p>
+            <p class="ea-meta"><span class="chip">MT4</span> <span class="ea-price">99 USD</span></p>
             <h3>Hedging Forex EA1</h3>
-            <p data-i18n="ea.37433.desc">The first EA on this list, published in 2019: a two-sided hedging system for MetaTrader 4 that holds both directions on one symbol.</p>
             <a class="ea-link" href="https://www.mql5.com/en/market/product/37433" rel="noopener" data-i18n="eas.buy">Buy on MQL5</a>
           </div>
         </article>
-        <article class="ea-card">
-          <div class="ea-plate"><span class="ea-logo lg-forex-safety" role="img" aria-label="Forex Safety logo"></span></div>
+        <article class="ea-card ea-card-plain">
           <div class="ea-body">
-            <p class="ea-meta"><span class="chip">MT4</span></p>
+            <p class="ea-meta"><span class="chip">MT4</span> <span class="ea-price">99 USD</span></p>
+            <h3>Hedging Forex EA4</h3>
+            <a class="ea-link" href="https://www.mql5.com/en/market/product/38336" rel="noopener" data-i18n="eas.buy">Buy on MQL5</a>
+          </div>
+        </article>
+        <article class="ea-card ea-card-plain">
+          <div class="ea-body">
+            <p class="ea-meta"><span class="chip">MT4</span> <span class="ea-price">99 USD</span></p>
+            <h3>The king Hedging Forex</h3>
+            <a class="ea-link" href="https://www.mql5.com/en/market/product/58170" rel="noopener" data-i18n="eas.buy">Buy on MQL5</a>
+          </div>
+        </article>
+        <article class="ea-card ea-card-plain">
+          <div class="ea-body">
+            <p class="ea-meta"><span class="chip">MT4</span> <span class="ea-price">99 USD</span></p>
+            <h3>Ninja Forex EA</h3>
+            <a class="ea-link" href="https://www.mql5.com/en/market/product/92363" rel="noopener" data-i18n="eas.buy">Buy on MQL5</a>
+          </div>
+        </article>
+        <article class="ea-card ea-card-plain">
+          <div class="ea-body">
+            <p class="ea-meta"><span class="chip">MT4</span> <span class="ea-price">99 USD</span></p>
             <h3>Forex Safety</h3>
-            <p data-i18n="ea.77914.desc">An account-protection EA: a stop lock that follows the trade, a cooling pause after a loss, an equity target and a hard loss limit in dollars.</p>
             <a class="ea-link" href="https://www.mql5.com/en/market/product/77914" rel="noopener" data-i18n="eas.buy">Buy on MQL5</a>
           </div>
         </article>
-        <article class="ea-card">
-          <div class="ea-plate"><span class="ea-logo lg-golden-gap-zone-recovery" role="img" aria-label="Golden Gap Zone Recovery logo"></span></div>
+        <article class="ea-card ea-card-plain">
           <div class="ea-body">
-            <p class="ea-meta"><span class="chip chip-mt5">MT5</span></p>
+            <p class="ea-meta"><span class="chip">MT5</span> <span class="ea-price">99 USD</span></p>
             <h3>Golden Gap Zone Recovery</h3>
-            <p data-i18n="ea.160963.desc">A gap EA for MetaTrader 5: it waits for a gap, the retest and an SMA(100) confirmation on M30, M15 and M1, then manages the position with a recovery grid. News filter included.</p>
             <a class="ea-link" href="https://www.mql5.com/en/market/product/160963" rel="noopener" data-i18n="eas.buy">Buy on MQL5</a>
           </div>
         </article>
-        <article class="ea-card">
-          <div class="ea-plate"><span class="ea-logo lg-golden-gap-hunter" role="img" aria-label="Golden Gap Hunter logo"></span></div>
+        <article class="ea-card ea-card-plain">
           <div class="ea-body">
-            <p class="ea-meta"><span class="chip chip-mt5">MT5</span></p>
-            <h3>Golden Gap Hunter</h3>
-            <p data-i18n="ea.160732.desc">A gap EA for MetaTrader 5: entry on the gap, moving average confirmation on M1, M15 and M30, a grid, and closing in tiered groups.</p>
-            <a class="ea-link" href="https://www.mql5.com/en/market/product/160732" rel="noopener" data-i18n="eas.buy">Buy on MQL5</a>
+            <p class="ea-meta"><span class="chip">MT5</span> <span class="ea-price">99 USD</span></p>
+            <h3>Smart Hedging Armor Mt5</h3>
+            <a class="ea-link" href="https://www.mql5.com/en/market/product/186707" rel="noopener" data-i18n="eas.buy">Buy on MQL5</a>
           </div>
         </article>
-        <article class="ea-card">
-          <div class="ea-plate"><span class="ea-logo lg-gold-smart-ea-x2" role="img" aria-label="Gold Smart EA X2 logo"></span></div>
+        <article class="ea-card ea-card-plain">
           <div class="ea-body">
-            <p class="ea-meta"><span class="chip">MT4</span></p>
-            <h3>Gold Smart EA X2</h3>
-            <p data-i18n="ea.168758.desc">A correlation EA for gold: it reads AUDUSD, USDCAD and USDCHF against XAUUSD, then takes the entry only when the gold chart confirms.</p>
-            <a class="ea-link" href="https://www.mql5.com/en/market/product/168758" rel="noopener" data-i18n="eas.buy">Buy on MQL5</a>
+            <p class="ea-meta"><span class="chip">MT5</span> <span class="ea-price">99 USD</span></p>
+            <h3>Hedging Forex EA1 MT5 AR</h3>
+            <a class="ea-link" href="https://www.mql5.com/en/market/product/169576" rel="noopener" data-i18n="eas.buy">Buy on MQL5</a>
           </div>
         </article>
-        <article class="ea-card">
-          <div class="ea-plate"><span class="ea-logo lg-smart-pending-breakout-ea" role="img" aria-label="Smart Pending Breakout EA logo"></span></div>
+        <article class="ea-card ea-card-plain">
           <div class="ea-body">
-            <p class="ea-meta"><span class="chip">MT4</span></p>
-            <h3>Smart Pending Breakout EA</h3>
-            <p data-i18n="ea.147896.desc">A breakout EA: a bracket of pending orders around price, the opposite order deleted when one fills, a trailing stop, and a close on reversal at a small controlled loss.</p>
-            <a class="ea-link" href="https://www.mql5.com/en/market/product/147896" rel="noopener" data-i18n="eas.buy">Buy on MQL5</a>
+            <p class="ea-meta"><span class="chip">MT4</span> <span class="ea-price">99 USD</span></p>
+            <h3>Arman Flying EA X3</h3>
+            <a class="ea-link" href="https://www.mql5.com/en/market/product/92625" rel="noopener" data-i18n="eas.buy">Buy on MQL5</a>
           </div>
         </article>
-        <article class="ea-card">
-          <div class="ea-plate"><span class="ea-logo lg-arman-gold-sniper" role="img" aria-label="Arman Gold Sniper logo"></span></div>
+        <article class="ea-card ea-card-plain">
           <div class="ea-body">
-            <p class="ea-meta"><span class="chip">MT4</span></p>
-            <h3>Arman Gold Sniper</h3>
-            <p data-i18n="ea.202416.desc">A gold EA with a filter stack: ADX and Bollinger Bands decide the entry, stops and targets come from ATR, with trailing stop, break-even and a trading session window.</p>
-            <a class="ea-link" href="https://www.mql5.com/en/market/product/202416" rel="noopener" data-i18n="eas.buy">Buy on MQL5</a>
-          </div>
-        </article>
-        <article class="ea-card">
-          <div class="ea-plate"><span class="ea-logo lg-arman-flying-martingale" role="img" aria-label="Arman Flying Martingale logo"></span></div>
-          <div class="ea-body">
-            <p class="ea-meta"><span class="chip">MT4</span></p>
-            <h3>Arman Flying Martingale</h3>
-            <p data-i18n="ea.164736.desc">A filter EA with recovery: MA200 on High and Low, MA7 and MACD set the direction, entries are pending stops, and a fixed-step recovery runs with protections.</p>
-            <a class="ea-link" href="https://www.mql5.com/en/market/product/164736" rel="noopener" data-i18n="eas.buy">Buy on MQL5</a>
+            <p class="ea-meta"><span class="chip">MT5</span> <span class="ea-price">99 USD</span></p>
+            <h3>Gold Gap Trading EA</h3>
+            <a class="ea-link" href="https://www.mql5.com/en/market/product/160392" rel="noopener" data-i18n="eas.buy">Buy on MQL5</a>
           </div>
         </article>
       </div>
 
       <div class="all-eas">
-        <h3 data-i18n="eas.all.title">All 35 expert advisors</h3>
-        <p class="fineprint" data-i18n="eas.all.note">Every one of them is sold on the MQL5 Market. The list below opens the product page on MQL5.</p>
+        <h3 data-i18n="eas.rest.title">The rest of my EAs</h3>
+        <p class="fineprint" data-i18n="eas.rest.note">All 35 are on the MQL5 Market. Each price is the current price on MQL5 and can change; the product page is the one that counts.</p>
         <ul class="ea-list" id="ea-list">
-          <li><span class="ea-thumb lg-hedging-forex-ea1" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/37433" rel="noopener">Hedging Forex EA1</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-hedging-forex-ea4" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/38336" rel="noopener">Hedging Forex EA4</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-the-king-hedging-forex" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/58170" rel="noopener">The king Hedging Forex</a> <span>MT4</span></li>
-          <li><span class="ea-thumb ea-thumb-wide cover-ninja-forex-ea" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/92363" rel="noopener">Ninja Forex EA</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-arman-flying-ea-x3" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/92625" rel="noopener">Arman Flying EA X3</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-forex-safety" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/77914" rel="noopener">Forex Safety</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-mosalah-ea" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/73528" rel="noopener">MoSalah EA</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-forex-safety-ea2" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/78655" rel="noopener">Forex Safety EA2</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-golden-gap-zone-recovery" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/160963" rel="noopener">Golden Gap Zone Recovery</a> <span>MT5</span></li>
-          <li><span class="ea-thumb lg-gold-gap-trading-ea" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/160392" rel="noopener">Gold Gap Trading EA</a> <span>MT5</span></li>
-          <li><span class="ea-thumb lg-smart-hedging-armor-mt5" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/186707" rel="noopener">Smart Hedging Armor MT5</a> <span>MT5</span></li>
-          <li><span class="ea-thumb lg-golden-gap-hunter" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/160732" rel="noopener">Golden Gap Hunter</a> <span>MT5</span></li>
-          <li><span class="ea-thumb lg-recovery-zone-ea5" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/138526" rel="noopener">Recovery Zone EA5</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-the-top-king-hedging-forex" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/139972" rel="noopener">The Top king Hedging Forex</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-arman-flying-different" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/115993" rel="noopener">Arman Flying Different</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-the-king-hedging-forex-2r" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/139034" rel="noopener">The king Hedging Forex 2R</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-gold-hedging-ea" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/174088" rel="noopener">Gold Hedging EA</a> <span>MT4</span></li>
-          <li><span class="ea-thumb ea-thumb-wide cover-forex-dream-x" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/164397" rel="noopener">Forex Dream X</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-smart-pending-breakout-ea" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/147896" rel="noopener">Smart Pending Breakout EA</a> <span>MT4</span></li>
-          <li><span class="ea-thumb ea-thumb-none" aria-hidden="true"></span><a href="https://www.mql5.com/en/market/product/146906" rel="noopener">Btc Usd Smart EA</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-currency-strength-master-ea" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/152409" rel="noopener">Currency Strength Master EA</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-gold-smart-ea-x2" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/168758" rel="noopener">Gold Smart EA X2</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-arman-flying-martingale" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/164736" rel="noopener">Arman Flying Martingale</a> <span>MT4</span></li>
-          <li><span class="ea-thumb ea-thumb-wide cover-smart-hedging-armor" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/186397" rel="noopener">Smart Hedging Armor</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-xau-smart-grid-pro" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/194659" rel="noopener">XAU Smart Grid Pro</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-gold-synergy-pro" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/174309" rel="noopener">Gold Synergy Pro</a> <span>MT4</span></li>
-          <li><span class="ea-thumb ea-thumb-wide cover-smart-counter-grid-pro" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/143392" rel="noopener">Smart Counter Grid Pro</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-market-pressure-sensor-pro" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/163936" rel="noopener">Market Pressure Sensor Pro</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-hedge-gold-smart-arman" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/201949" rel="noopener">Hedge Gold Smart Arman</a> <span>MT4</span></li>
-          <li><span class="ea-thumb ea-thumb-none" aria-hidden="true"></span><a href="https://www.mql5.com/en/market/product/185853" rel="noopener">Gold Smart EA X1</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-arman-gold-sniper" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/202416" rel="noopener">Arman Gold Sniper</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-xau-smart-trend-ea-x1" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/186046" rel="noopener">XAU Smart Trend EA X1</a> <span>MT4</span></li>
-          <li><span class="ea-thumb ea-thumb-none" aria-hidden="true"></span><a href="https://www.mql5.com/en/market/product/166027" rel="noopener">Gold Smart EA AR X</a> <span>MT4</span></li>
-          <li><span class="ea-thumb lg-gold-martingale-smart-ea" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/191070" rel="noopener">Gold Martingale Smart EA</a> <span>MT4</span></li>
-          <li><span class="ea-thumb ea-thumb-wide cover-btc-usd-smart-ea-x1" role="img" aria-label=""></span><a href="https://www.mql5.com/en/market/product/215405" rel="noopener">Btc Usd Smart EA X1</a> <span>MT4</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/138526" rel="noopener">Recovery Zone EA5</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/174309" rel="noopener">Gold Synergy Pro</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/186046" rel="noopener">XAU Smart Trend EA X1</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/186397" rel="noopener">Smart Hedging Armor</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/191070" rel="noopener">Gold Martingale Smart EA</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/194659" rel="noopener">XAU Smart Grid Pro</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/174088" rel="noopener">Gold Hedging EA</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/201949" rel="noopener">Hedge Gold Smart Arman</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/215405" rel="noopener">Btc Usd Smart Ea X1</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/160732" rel="noopener">Golden Gap Hunter</a> <span>MT5</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/175501" rel="noopener">The king Hedging Forex 2R Mt5</a> <span>MT5</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/202416" rel="noopener">Arman Gold Sniper</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/168758" rel="noopener">Gold Smart EA X2</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/164736" rel="noopener">Arman Flying Martingale</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/164397" rel="noopener">Forex Dream X</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/73528" rel="noopener">MoSalah EA</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/78655" rel="noopener">Forex Safety EA2</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/139034" rel="noopener">The king Hedging Forex 2R</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/139972" rel="noopener">The Top king Hedging Forex</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/143392" rel="noopener">Smart Counter Grid Pro</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/147896" rel="noopener">Smart Pending Breakout EA</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/152409" rel="noopener">Currency Strength Master EA</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/163936" rel="noopener">Market Pressure Sensor Pro</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/115993" rel="noopener">Arman Flying Different</a> <span>MT4</span> <span class="ea-price">99 USD</span></li>
+          <li><a href="https://www.mql5.com/en/market/product/203003" rel="noopener">Arman Gold Sniper MT5</a> <span>MT5</span> <span class="ea-price">99 USD</span></li>
         </ul>
-        <p class="fineprint"><a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener" data-i18n="eas.seller">My seller page on MQL5</a></p>
-      </div>
-
-      <div class="note">
-        <h3 data-i18n="eas.rules.title">How buying my EAs works</h3>
-        <ul class="ticks">
-          <li data-i18n="eas.rules.1">Every EA I publish is sold on the MQL5 Market. The button takes you there, because that is where the licence, the activation limit and the buyer protection are.</li>
-          <li data-i18n="eas.rules.2">I do not sell Market products anywhere else, and nothing on this page uses MQL5 customer data.</li>
-          <li data-i18n="eas.rules.3">Most of these can be tried in the Strategy Tester, and most can be rented by the month, on the MQL5 page.</li>
-        </ul>
-        <p class="price-note" data-i18n="eas.price">Most of my EAs are 99 USD to buy on MQL5, or 30 USD a month to rent. Prices can change, so the price on the product page is the one that counts.</p>
       </div>
     </div>
   </section>
@@ -287,7 +265,7 @@
         <ul class="ticks">
           <li data-i18n="broker.1">Cent accounts are available.</li>
           <li data-i18n="broker.2">A zero-spread account that charges a commission per trade.</li>
-          <li data-i18n="broker.3">A free VPS once your balance reaches 2,000 USD.</li>
+          <li data-i18n="broker.3">A free VPS once your account meets Exness’s balance and trading-volume criteria; the exact numbers are shown in your account area.</li>
         </ul>
         <a class="btn btn-primary" href="https://one.toexness.com/a/lmeqq9b7" rel="sponsored nofollow noopener" target="_blank" data-i18n="broker.cta">Open an account</a>
         <p class="fineprint" data-i18n="broker.note">This is my affiliate link: I earn a commission if you open an account through it, and it costs you nothing extra.</p>
@@ -359,11 +337,11 @@
         </details>
         <details>
           <summary data-i18n="faq.5.q">How do you deliver?</summary>
-          <p data-i18n="faq.5.a">Source and compiled file, with a short note of what changed. Seven days of free fixes for anything wrong with my work.</p>
+          <p data-i18n="faq.5.a">Source and compiled file, with a short note of what changed. Seven days of free fixes for anything wrong with my work; new features and unrelated problems are quoted separately.</p>
         </details>
         <details>
           <summary data-i18n="faq.6.q">What if you cannot fix it?</summary>
-          <p data-i18n="faq.6.a">You pay nothing.</p>
+          <p data-i18n="faq.6.a">If I cannot fix the fault we agreed on, you pay nothing for that job.</p>
         </details>
       </div>
     </div>
@@ -377,7 +355,7 @@
         <ul class="ticks">
           <li data-i18n="form.tip.1">A link to the source file or the product page saves a round trip. The form takes no file upload.</li>
           <li data-i18n="form.tip.2">Say what the EA should do and what it does instead. One sentence each is enough.</li>
-          <li data-i18n="form.tip.3">Prefer to talk? <a href="https://t.me/SamirArman" rel="noopener">Telegram</a> reaches me directly.</li>
+          <li><span data-i18n="form.tip.3a">Prefer to talk?</span> <a href="https://t.me/SamirArman" rel="noopener">Telegram</a> <span data-i18n="form.tip.3b">reaches me directly.</span></li>
         </ul>
       </div>
       <div class="request-form">

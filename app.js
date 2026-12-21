@@ -5,33 +5,88 @@
 (function () {
   'use strict';
 
-  /* ---------- 1. Order form ----------
-     The Google Form embed URL lives on the iframe's data-form-src attribute.
-     While it is still the placeholder below, the form is not wired yet. */
-  var iframe = document.getElementById('order-form');
-  var direct = document.getElementById('form-direct');
-  var PLACEHOLDER = 'FORM_EMBED_URL';
+  /* ---------- 1. Request form ----------
+     Our own form, posting into the Google Form behind it so the row lands in
+     the same sheet. It reads in the visitor's language; the field names stay
+     the Google entry ids. */
+  var formEl = document.getElementById('request-form');
+  var statusEl = document.getElementById('form-status');
+  var sinkEl = document.getElementById('form-sink');
+  var sendBtn = document.getElementById('form-send');
+  var langInput = document.getElementById('f-language');
+  var currentLang = 'en';
 
-  if (iframe) {
-    var src = iframe.getAttribute('data-form-src') || '';
-    if (src && src !== PLACEHOLDER) {
-      /* hl=en keeps the form itself in English and left to right, whatever
-         language the visitor's Google account is set to. */
-      var langSrc = src + (src.indexOf('?') > -1 ? '&' : '?') + 'hl=en';
-      iframe.setAttribute('src', langSrc);
-      if (direct) {
-        // The public form link is the embed URL without the embedded flag.
-        direct.setAttribute('href', src.replace('?embedded=true', '') + '?hl=en');
-        direct.removeAttribute('id');
+  function t(key, fallback) {
+    var dict = (window.SITE_I18N || {})[currentLang] || {};
+    return dict[key] || fallback;
+  }
+
+  function showStatus(kind, text) {
+    if (!statusEl) return;
+    statusEl.hidden = false;
+    statusEl.className = 'form-status ' + kind;
+    statusEl.textContent = text;
+  }
+
+  if (formEl) {
+    formEl.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var trap = document.getElementById('f-company');
+      if (trap && trap.value) { return; }
+      if (!formEl.checkValidity()) { formEl.reportValidity(); return; }
+
+      showStatus('', t('form.sending', 'Sending…'));
+      if (sendBtn) sendBtn.disabled = true;
+
+      var settled = false;
+      function settle(ok) {
+        if (settled) return;
+        settled = true;
+        if (sendBtn) sendBtn.disabled = false;
+        if (ok) {
+          showStatus('ok', t('form.ok', 'Thank you. Your request is in, and I will answer within one working day.'));
+          formEl.reset();
+          if (langInput) langInput.value = currentLang;
+        } else {
+          showStatus('err', t('form.err', 'That did not go through. Please try again, or message me on Telegram.'));
+        }
       }
-    } else {
-      iframe.setAttribute('src', 'about:blank');
-      iframe.style.display = 'none';
-      if (direct) {
-        direct.textContent = 'The form is not connected yet.';
-        direct.removeAttribute('href');
+
+      if (sinkEl) sinkEl.onload = function () { settle(true); };
+      setTimeout(function () { settle(false); }, 15000);
+      formEl.submit();
+    });
+  }
+
+  /* ---------- 3. Copy the Skrill address ----------
+     One click, so nobody retypes an address where a typo costs money. */
+  var copyBtn = document.getElementById('copy-skrill');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var value = copyBtn.getAttribute('data-copy') || '';
+      function done() {
+        copyBtn.textContent = t('contact.pay.copied', 'Copied');
+        setTimeout(function () {
+          copyBtn.textContent = t('contact.pay.copy', 'Copy');
+        }, 2000);
       }
-    }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = value;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
   }
 
   /* ---------- 2. Language ----------
@@ -68,6 +123,8 @@
     var rtl = !!(dict && dict.__rtl);
     document.documentElement.lang = code;
     document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+    currentLang = code;
+    if (langInput) langInput.value = code;
     document.title = dict['meta.title'] || englishTitle;
     if (descEl) descEl.setAttribute('content', dict['meta.description'] || englishDesc);
   }

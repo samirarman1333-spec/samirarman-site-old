@@ -66,7 +66,7 @@
       <ul class="proof-links">
         <li><a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener">MQL5</a></li>
         <li><a href="https://www.youtube.com/@samrarman" rel="noopener">YouTube</a></li>
-        <li><a href="https://t.me/Arman_MT4" rel="noopener">Telegram</a></li>
+        <li><a href="https://t.me/SamirArman" rel="noopener">Telegram</a></li>
         <li><a href="https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea" rel="noopener">Forex Factory</a></li>
       </ul>
     </div>
@@ -75,7 +75,7 @@
   <section class="section" id="services">
     <div class="wrap">
       <h2 data-i18n="services.title">What I do</h2>
-      <p class="section-lede" data-i18n="services.lede">Four kinds of work, on your code or on your listing. Each one is quoted before it starts, and the price does not move after that.</p>
+      <p class="section-lede" data-i18n="services.lede">Four kinds of work, on your code or on your listing. Each one is quoted before it starts.</p>
       <div class="grid grid-2">
         <article class="card">
           <h3 data-i18n="services.1.title">Fix an EA that does not work</h3>
@@ -271,6 +271,26 @@
           <li data-i18n="eas.rules.2">I do not sell Market products anywhere else, and nothing on this page uses MQL5 customer data.</li>
           <li data-i18n="eas.rules.3">Most of these can be tried in the Strategy Tester, and most can be rented by the month, on the MQL5 page.</li>
         </ul>
+        <p class="price-note" data-i18n="eas.price">Most of my EAs are 99 USD to buy on MQL5, or 30 USD a month to rent. Prices can change, so the price on the product page is the one that counts.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="broker">
+    <div class="wrap broker-inner">
+      <figure class="broker-art">
+        <img src="broker-card.webp" alt="" width="1200" height="600" loading="lazy" decoding="async">
+      </figure>
+      <div class="broker-copy">
+        <p class="eyebrow">Exness</p>
+        <h2 data-i18n="broker.title">The broker I recommend</h2>
+        <ul class="ticks">
+          <li data-i18n="broker.1">Cent accounts are available.</li>
+          <li data-i18n="broker.2">A zero-spread account that charges a commission per trade.</li>
+          <li data-i18n="broker.3">A free VPS once your balance reaches 2,000 USD.</li>
+        </ul>
+        <a class="btn btn-primary" href="https://one.toexness.com/a/lmeqq9b7" rel="sponsored nofollow noopener" target="_blank" data-i18n="broker.cta">Open an account</a>
+        <p class="fineprint" data-i18n="broker.note">This is my affiliate link: I earn a commission if you open an account through it, and it costs you nothing extra.</p>
       </div>
     </div>
   </section>
@@ -308,7 +328,7 @@
         <ul class="about-links">
           <li><a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener" data-i18n="about.link.mql5">MQL5 seller page</a></li>
           <li><a href="https://www.youtube.com/@samrarman" rel="noopener">YouTube</a></li>
-          <li><a href="https://t.me/Arman_MT4" rel="noopener">Telegram</a></li>
+          <li><a href="https://t.me/SamirArman" rel="noopener">Telegram</a></li>
         </ul>
       </div>
       <figure class="about-photo">
@@ -357,15 +377,97 @@
         <ul class="ticks">
           <li data-i18n="form.tip.1">A link to the source file or the product page saves a round trip. The form takes no file upload.</li>
           <li data-i18n="form.tip.2">Say what the EA should do and what it does instead. One sentence each is enough.</li>
-          <li data-i18n="form.tip.3">Prefer to talk? <a href="https://t.me/Arman_MT4" rel="noopener">Telegram</a> reaches me directly.</li>
+          <li data-i18n="form.tip.3">Prefer to talk? <a href="https://t.me/SamirArman" rel="noopener">Telegram</a> reaches me directly.</li>
         </ul>
       </div>
       <div class="request-form">
-        <iframe id="order-form" title="Request form" src="about:blank" data-form-src="https://docs.google.com/forms/d/e/1FAIpQLSex-rHz9wVIpvZYLrfoKtQmqa8aR81amd-yMmXAmvuY5u8dWQ/viewform?embedded=true" loading="lazy" width="100%" height="1900" frameborder="0" marginheight="0" marginwidth="0">Loading the form…</iframe>
-        <p class="fineprint"><span data-i18n="form.fallback1">If the form does not load,</span> <a id="form-direct" href="#" rel="noopener" data-i18n="form.fallback2">open it in a new tab</a>.</p>
+        <form class="form-card" id="request-form" method="post" action="https://docs.google.com/forms/d/e/1FAIpQLSex-rHz9wVIpvZYLrfoKtQmqa8aR81amd-yMmXAmvuY5u8dWQ/formResponse" target="form-sink" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name" data-i18n="form.name">Your name</label>
+              <input id="f-name" name="entry.412540154" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-email" data-i18n="form.email">Your email</label>
+              <input id="f-email" name="entry.1531766053" type="email" autocomplete="email" required>
+            </div>
+            <div class="field">
+              <label for="f-need" data-i18n="form.need">What do you need?</label>
+              <select id="f-need" name="entry.337904225" required>
+                <option value="" data-i18n="form.choose">Choose one</option>
+                <option value="Fix a bug in my EA" data-i18n="form.need.1">Fix a bug in my EA</option>
+                <option value="Change or add behaviour" data-i18n="form.need.2">Change or add behaviour</option>
+                <option value="Product description" data-i18n="form.need.3">Product description</option>
+                <option value="Product images" data-i18n="form.need.4">Product images</option>
+                <option value="Description and images together" data-i18n="form.need.5">Description and images together</option>
+                <option value="Something else" data-i18n="form.need.6">Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-platform" data-i18n="form.platform">Platform</label>
+              <select id="f-platform" name="entry.366163719" required>
+                <option value="" data-i18n="form.choose">Choose one</option>
+                <option value="MT4">MT4</option>
+                <option value="MT5">MT5</option>
+                <option value="Both" data-i18n="form.platform.both">Both</option>
+                <option value="Not sure" data-i18n="form.platform.unsure">Not sure</option>
+              </select>
+            </div>
+            <div class="field field-wide">
+              <label for="f-details" data-i18n="form.details">What should the EA do, and what does it do instead?</label>
+              <textarea id="f-details" name="entry.908647749" rows="4" required></textarea>
+            </div>
+            <div class="field">
+              <label for="f-contact" data-i18n="form.contact">Telegram or WhatsApp (optional)</label>
+              <input id="f-contact" name="entry.85715889" type="text">
+            </div>
+            <div class="field">
+              <label for="f-link" data-i18n="form.link">Link to the EA or the product page (optional)</label>
+              <input id="f-link" name="entry.1194714403" type="text" inputmode="url">
+            </div>
+            <div class="field">
+              <label for="f-budget" data-i18n="form.budget">Budget (optional)</label>
+              <input id="f-budget" name="entry.1241764468" type="text">
+            </div>
+            <input id="f-language" name="entry.86047938" type="hidden" value="en">
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="f-company">Company</label>
+            <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="form-send" data-i18n="form.send">Send the request</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite" hidden></p>
+          </div>
+        </form>
+        <iframe name="form-sink" id="form-sink" title="" aria-hidden="true" tabindex="-1"></iframe>
+        <p class="fineprint"><span data-i18n="form.privacy">Your details are used only to answer this request.</span> <span data-i18n="form.fallback1">If the form does not work,</span> <a id="form-direct" href="https://docs.google.com/forms/d/e/1FAIpQLSex-rHz9wVIpvZYLrfoKtQmqa8aR81amd-yMmXAmvuY5u8dWQ/viewform" rel="noopener" target="_blank" data-i18n="form.fallback2">use the Google Form instead</a>.</p>
       </div>
     </div>
   </section>
+  <section class="section section-alt" id="contact">
+    <div class="wrap">
+      <h2 data-i18n="contact.title">Contact and payment</h2>
+      <p class="section-lede" data-i18n="contact.lede">This is for work on your own EA: fixing it, changing it, describing it or making its images. My published EAs are bought on the MQL5 Market only.</p>
+      <div class="pay-grid">
+        <div class="pay-card">
+          <h3 data-i18n="contact.tg.title">Telegram</h3>
+          <p data-i18n="contact.tg.body">Message me on Telegram about anything to do with your EA. That is my own account, not the channel where I post.</p>
+          <p><a class="btn btn-primary" href="https://t.me/SamirArman" rel="noopener" target="_blank" data-i18n="contact.tg.cta">Open @SamirArman on Telegram</a></p>
+        </div>
+        <div class="pay-card">
+          <h3 data-i18n="contact.pay.title">Payment by Skrill</h3>
+          <p data-i18n="contact.pay.body">Send the agreed amount to this Skrill address. Put your name and the work in the payment note, so I know who it is from.</p>
+          <div class="pay-line">
+            <code id="skrill-address">samir_arman@yahoo.com</code>
+            <button type="button" class="btn btn-ghost btn-sm" id="copy-skrill" data-copy="samir_arman@yahoo.com" data-i18n="contact.pay.copy">Copy</button>
+          </div>
+          <p class="fineprint" data-i18n="contact.pay.note">Skrill is the only payment method I take. Nothing starts before we agree the price and the date on Telegram.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -374,7 +476,7 @@
     <div class="footer-links">
       <a href="https://www.mql5.com/en/users/arman1333/seller" rel="noopener">MQL5</a>
       <a href="https://www.youtube.com/@samrarman" rel="noopener">YouTube</a>
-      <a href="https://t.me/Arman_MT4" rel="noopener">Telegram</a>
+      <a href="https://t.me/SamirArman" rel="noopener">Telegram</a>
       <a href="https://www.forexfactory.com/thread/1445075-hedging-forex-ea1-mt4-hedge-basket-ea" rel="noopener">Forex Factory</a>
     </div>
     <p class="copyright" data-i18n="footer.copy">&copy; 2026 Samir Arman</p>

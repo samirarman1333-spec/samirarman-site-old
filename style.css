@@ -271,6 +271,54 @@ p { margin: 0 0 1em; }
 .footer-links { display: flex; gap: 20px; font-size: 14px; margin: 18px 0 10px; }
 .copyright { font-size: 13px; color: var(--ink-faint); margin: 0; }
 
+.price-note {
+  margin: 16px 0 0; padding: 14px 16px; border-radius: var(--radius);
+  background: #fff; border: 1px solid #cfe3dd; color: var(--ink); font-size: 15px;
+}
+
+/* Broker recommendation */
+.broker-inner { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
+.broker-art { margin: 0; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.broker-art img { display: block; width: 100%; height: auto; }
+.broker-copy .eyebrow { margin-bottom: 6px; }
+.broker-copy h2 { margin-top: 0; }
+.broker-copy .ticks { margin: 14px 0 22px; }
+.broker-copy .btn { margin-top: 0; }
+.broker-copy .fineprint { margin-top: 14px; }
+@media (max-width: 960px) { .broker-inner { grid-template-columns: 1fr; gap: 26px; } }
+
+/* Request form: our own, so it reads in the visitor's language */
+.form-card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px; box-shadow: var(--shadow);
+}
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field-wide { grid-column: 1 / -1; }
+.field label { font-size: 13.5px; font-weight: 600; color: var(--ink-soft); }
+.field input, .field select, .field textarea {
+  font: inherit; font-size: 15px; color: var(--ink);
+  padding: 11px 13px; border: 1px solid var(--line); border-radius: 10px;
+  background: #fff; width: 100%;
+}
+.field textarea { resize: vertical; min-height: 96px; }
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal);
+}
+#f-language { background: #f4f2ec; color: var(--ink-faint); }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-actions { display: flex; align-items: center; gap: 16px; margin-top: 18px; flex-wrap: wrap; }
+.form-actions .btn { margin: 0; }
+.form-status { margin: 0; font-size: 14.5px; }
+.form-status.ok { color: var(--teal-dark); }
+.form-status.err { color: #a33; }
+#form-sink { display: none; width: 0; height: 0; border: 0; }
+html[dir="rtl"] .hp { left: auto; right: -9999px; }
+@media (max-width: 620px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .form-card { padding: 18px; }
+}
+
 /* Analytics consent bar: fixed to the bottom, quiet, above everything else. */
 .consent {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
@@ -424,3 +472,12 @@ html[dir="rtl"] .eyebrow, html[dir="rtl"] .label, html[dir="rtl"] .proof { lette
 .cover-smart-hedging-armor { background-image: url(cover-smart-hedging-armor.webp); }
 .cover-btc-usd-smart-ea-x1 { background-image: url(cover-btc-usd-smart-ea-x1.webp); }
 .cover-forex-dream-x { background-image: url(cover-forex-dream-x.webp); }
+
+/* Contact and payment */
+.pay-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:26px}
+.pay-card{background:var(--card,#fff);border:1px solid var(--line,#e3e3de);border-radius:14px;padding:22px 22px 18px}
+.pay-card h3{margin:0 0 8px;font-size:1.05rem}
+.pay-card p{margin:0 0 14px;line-height:1.6}
+.pay-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.pay-line code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1rem;background:rgba(0,0,0,.05);border:1px solid var(--line,#e3e3de);border-radius:8px;padding:8px 12px;direction:ltr;unicode-bidi:embed;word-break:break-all}
+.pay-card .fineprint{margin:0}

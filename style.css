@@ -498,3 +498,12 @@ html[dir="rtl"] .eyebrow, html[dir="rtl"] .label, html[dir="rtl"] .proof { lette
 .ea-card-plain .ea-body{padding-top:18px}
 .ea-price{font-weight:700;color:#0f5c46;direction:ltr;unicode-bidi:embed}
 .ea-list .ea-price{margin-inline-start:8px;font-size:.9rem}
+
+@media (max-width: 620px) {
+  .ea-list { grid-template-columns: 1fr; }
+  .ea-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+  .ea-list li a { flex: 1 1 100%; }
+  .ea-list li .ea-price { margin-inline-start: auto; }
+}
+.broker-wordmark{display:flex;align-items:center;justify-content:center;aspect-ratio:2/1;background:#fff;border:1px solid var(--line,#e3e3de);border-radius:16px}
+.broker-wordmark span{font-family:"Helvetica Neue",Arial,sans-serif;font-weight:700;font-size:clamp(30px,5vw,54px);letter-spacing:-.02em;color:#0b0b0b}

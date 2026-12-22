@@ -123,8 +123,7 @@ window.SITE_I18N = {
     'faq.6.a': 'إن لم أستطع إصلاح العطل الذي اتفقنا عليه، فلا تدفع شيئاً عن هذا العمل.',
 
     'form.title': 'أرسل لي المستشار',
-    'reviews.title': 'ماذا يقول العملاء',
-    'reviews.on': 'على',
+    'reviews.link': 'اقرأ التقييمات على MQL5',
     'form.tg.cta': 'أرسل الملف مباشرة على تليجرام',
     'form.tg.note': 'الأسرع هو تليجرام مع الملف. والنموذج ينفع كذلك، وأجيب خلال يوم عمل واحد.',
     'eas.desc.pending': 'الوصف الكامل في الطريق.',
@@ -305,8 +304,7 @@ window.SITE_I18N = {
     'faq.6.a': 'Если я не смогу устранить согласованную неисправность, за эту работу вы не платите.',
 
     'form.title': 'Пришлите мне советник',
-    'reviews.title': 'Что говорят клиенты',
-    'reviews.on': 'о',
+    'reviews.link': 'Читайте отзывы на MQL5',
     'form.tg.cta': 'Отправьте файл напрямую в Telegram',
     'form.tg.note': 'Быстрее всего — Telegram с файлом. Форма тоже подойдёт, ответ в течение одного рабочего дня.',
     'eas.desc.pending': 'Полное описание скоро появится.',
@@ -487,8 +485,7 @@ window.SITE_I18N = {
     'faq.6.a': 'Si no puedo arreglar el fallo que acordamos, no pagas nada por ese trabajo.',
 
     'form.title': 'Envíame el EA',
-    'reviews.title': 'Lo que dicen los clientes',
-    'reviews.on': 'sobre',
+    'reviews.link': 'Lee las opiniones en MQL5',
     'form.tg.cta': 'Envía el archivo directamente por Telegram',
     'form.tg.note': 'Lo más rápido es Telegram con el archivo. El formulario también sirve, y respondo en un día laborable.',
     'eas.desc.pending': 'La descripción completa, muy pronto.',
@@ -669,8 +666,7 @@ window.SITE_I18N = {
     'faq.6.a': '如果我修不好我们约定的那个故障，这项工作不收费。',
 
     'form.title': '把 EA 发给我',
-    'reviews.title': '客户评价',
-    'reviews.on': '关于',
+    'reviews.link': '在 MQL5 上阅读评价',
     'form.tg.cta': '直接在 Telegram 上发送文件',
     'form.tg.note': '最快的方式是通过 Telegram 发送文件。表单也可以，我会在一个工作日内回复。',
     'eas.desc.pending': '完整说明即将补充。',
@@ -851,8 +847,7 @@ window.SITE_I18N = {
     'faq.6.a': 'Se não conseguir corrigir a avaria que combinámos, não paga nada por esse trabalho.',
 
     'form.title': 'Envie-me o EA',
-    'reviews.title': 'O que dizem os clientes',
-    'reviews.on': 'sobre',
+    'reviews.link': 'Leia as avaliações no MQL5',
     'form.tg.cta': 'Envie o arquivo diretamente no Telegram',
     'form.tg.note': 'O mais rápido é o Telegram com o arquivo. O formulário também funciona, e a resposta chega em um dia útil.',
     'eas.desc.pending': 'A descrição completa está a caminho.',

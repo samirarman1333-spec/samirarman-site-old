@@ -128,13 +128,9 @@ p { margin: 0 0 1em; }
   padding: 24px; box-shadow: var(--shadow);
 }
 .card h3 { color: var(--ink); }
-/* What clients say: the words stay exactly as they were written on MQL5. */
-.review { display: flex; flex-direction: column; gap: 14px; }
-.review-quote { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
-.review .review-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px;
-  font-size: 14px; color: var(--ink-faint); }
-.review .review-name { font-weight: 700; color: var(--ink); }
-.review .review-ea a { font-weight: 600; }
+/* One line to the reviews, which stay on MQL5 where they were written. */
+.reviews-strip { padding: 0 0 36px; }
+.reviews-link { display: inline-block; font-weight: 600; font-size: 16px; }
 .card p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
 
 /* Price table */

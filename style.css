@@ -128,6 +128,13 @@ p { margin: 0 0 1em; }
   padding: 24px; box-shadow: var(--shadow);
 }
 .card h3 { color: var(--ink); }
+/* What clients say: the words stay exactly as they were written on MQL5. */
+.review { display: flex; flex-direction: column; gap: 14px; }
+.review-quote { margin: 0; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+.review .review-meta { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px;
+  font-size: 14px; color: var(--ink-faint); }
+.review .review-name { font-weight: 700; color: var(--ink); }
+.review .review-ea a { font-weight: 600; }
 .card p { margin: 0; color: var(--ink-soft); font-size: 15.5px; }
 
 /* Price table */
@@ -548,9 +555,9 @@ html[dir="rtl"] .eyebrow, html[dir="rtl"] .label, html[dir="rtl"] .proof { lette
   background:#fff;border:1px solid #e4dfd0;border-radius:8px;padding:4px}
 .box-art.cover{width:100%;height:auto;background:#0f1414;border-color:#e4dfd0;padding:0}
 /* a card whose own artwork is still to come: a marked slot, not a second copy of another card's cover */
-.box-art-slot{position:relative;display:block;width:100%;aspect-ratio:1/1;border:1px dashed #d6d0be;
+.box-art-slot{position:relative;display:block;width:100%;aspect-ratio:12/5;border:1px dashed #d6d0be;
   border-radius:8px;background:#fbf9f3;overflow:hidden}
-.box-art-slot::after{content:"";position:absolute;inset:0;background:url(mask-mark.webp) center/44% no-repeat;opacity:.16}
+.box-art-slot::after{content:"";position:absolute;inset:0;background:url(mask-mark.webp) center/auto 74% no-repeat;opacity:.16}
 .box-chips{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
   border-top:1px solid #e7e1d0;padding-top:8px;margin-top:2px}
 .box-price{font-weight:800;font-size:12.5px;color:#0f5c46;direction:ltr;unicode-bidi:embed}

@@ -230,4 +230,34 @@
       new MutationObserver(lift).observe(consentBar, {attributes: true, attributeFilter: ['hidden']});
     }
   }
+
+  /* ---------- 5. Mobile sticky call to action ----------
+     Under 768px a bar sits at the bottom and jumps to the form. It steps out
+     of the way while the form is on screen, and while the consent bar is open. */
+  var ctaBar = document.getElementById('sticky-cta');
+  if (ctaBar) {
+    var ctaForm = document.getElementById('request');
+    var ctaMedia = window.matchMedia('(max-width: 767px)');
+    var ctaFormSeen = false;
+    var ctaRefresh = function () {
+      var show = ctaMedia.matches && !ctaFormSeen && !(consentBar && !consentBar.hidden);
+      ctaBar.hidden = !show;
+      document.body.classList.toggle('has-sticky-cta', show);
+    };
+    if (ctaForm && window.IntersectionObserver) {
+      new IntersectionObserver(function (entries) {
+        ctaFormSeen = entries[0].isIntersecting;
+        ctaRefresh();
+      }).observe(ctaForm);
+    }
+    if (consentBar && window.MutationObserver) {
+      new MutationObserver(ctaRefresh).observe(consentBar, {attributes: true, attributeFilter: ['hidden']});
+    }
+    if (ctaMedia.addEventListener) {
+      ctaMedia.addEventListener('change', ctaRefresh);
+    } else if (ctaMedia.addListener) {
+      ctaMedia.addListener(ctaRefresh);
+    }
+    ctaRefresh();
+  }
 })();

@@ -297,6 +297,14 @@ p { margin: 0 0 1em; }
   background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
   padding: 24px; box-shadow: var(--shadow);
 }
+/* Telegram first: the form cannot carry a file, so the file goes by Telegram */
+.tg-first {
+  background: #f1f8f5; border: 1px solid #cfe3dd; border-inline-start: 5px solid var(--teal);
+  border-radius: var(--radius); padding: 18px 20px; margin: 0 0 18px;
+}
+.tg-first .btn-tg { display: flex; width: 100%; font-size: 16px; padding: 15px 20px; text-align: center; }
+.tg-first-note { margin: 10px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--ink-soft); }
+@media (max-width: 620px) { .tg-first { padding: 15px 16px; } .tg-first .btn-tg { font-size: 15px; padding: 14px 16px; } }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .field-wide { grid-column: 1 / -1; }
@@ -539,11 +547,19 @@ html[dir="rtl"] .eyebrow, html[dir="rtl"] .label, html[dir="rtl"] .proof { lette
 .box-art{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;
   background:#fff;border:1px solid #e4dfd0;border-radius:8px;padding:4px}
 .box-art.cover{width:100%;height:auto;background:#0f1414;border-color:#e4dfd0;padding:0}
-.box-chips{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:8px}
+/* a card whose own artwork is still to come: a marked slot, not a second copy of another card's cover */
+.box-art-slot{position:relative;display:block;width:100%;aspect-ratio:1/1;border:1px dashed #d6d0be;
+  border-radius:8px;background:#fbf9f3;overflow:hidden}
+.box-art-slot::after{content:"";position:absolute;inset:0;background:url(mask-mark.webp) center/44% no-repeat;opacity:.16}
+.box-chips{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  border-top:1px solid #e7e1d0;padding-top:8px;margin-top:2px}
 .box-price{font-weight:800;font-size:12.5px;color:#0f5c46;direction:ltr;unicode-bidi:embed}
 .box-desc{font-size:13.5px;line-height:1.5;color:var(--ink-soft,#5d6b66);margin:0;
   display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .box-grid.compact .box-desc{-webkit-line-clamp:2}
+/* a description still to be written: the slot stays, the card keeps its shape */
+.box-desc-pending{display:block;-webkit-line-clamp:none;font-size:12.5px;color:var(--ink-faint);
+  border:1px dashed #d9d3c2;border-radius:10px;background:#fbf9f3;padding:8px 10px;text-align:center}
 .box-meta{display:flex;align-items:center;margin:0}
 .box-details{font-size:12.5px;color:var(--ink-faint,#5d6b66);text-decoration:none;border-bottom:1px solid var(--line,#e3e3de)}
 .box-details:hover{color:var(--teal-dark,#0f5c46)}

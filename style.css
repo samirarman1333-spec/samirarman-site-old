@@ -584,3 +584,19 @@ html[dir="rtl"] .ea-count{margin-inline-start:auto}
 .tg-fab.is-raised{bottom:112px}
 @media (max-width:620px){.tg-fab{padding:11px 15px;font-size:14px;inset-inline-end:14px;bottom:14px}
   .tg-fab.is-raised{bottom:150px}.ea-search{flex-basis:100%}}
+
+/* Mobile sticky call to action: a bottom bar under 768px that jumps to the form.
+   Hidden while the form is on screen, and while the consent bar is open. */
+.sticky-cta { display: none; }
+@media (max-width: 767px) {
+  .sticky-cta {
+    position: fixed; inset-inline: 0; bottom: 0; z-index: 60;
+    display: block; padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,.97); border-top: 1px solid var(--line);
+    box-shadow: 0 -6px 20px rgba(23,24,28,.08);
+  }
+  .sticky-cta[hidden] { display: none; }
+  .sticky-cta .btn { display: flex; width: 100%; margin: 0; justify-content: center; }
+  body.has-sticky-cta { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  body.has-sticky-cta .tg-fab { bottom: calc(84px + env(safe-area-inset-bottom)); }
+}

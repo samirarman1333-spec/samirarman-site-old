@@ -123,6 +123,9 @@ window.SITE_I18N = {
     'faq.6.a': 'إن لم أستطع إصلاح العطل الذي اتفقنا عليه، فلا تدفع شيئاً عن هذا العمل.',
 
     'form.title': 'أرسل لي المستشار',
+    'form.tg.cta': 'أرسل الملف مباشرة على تليجرام',
+    'form.tg.note': 'الأسرع هو تليجرام مع الملف. والنموذج ينفع كذلك، وأجيب خلال يوم عمل واحد.',
+    'eas.desc.pending': 'الوصف الكامل في الطريق.',
     'form.lede': 'أخبرني بما تحتاجه، وأجيبك خلال يوم عمل واحد بالسعر والموعد.',
     'form.tip.1': 'أرسل الملف المصدري لي على تلغرام بشكل خاص بعد إرسال هذا النموذج. النموذج لا يحمل ملفاً ولا رابطاً، فالكود لا يمر عبره.',
     'form.tip.2': 'اذكر ما يجب أن يفعله المستشار وما يفعله فعلاً. جملة لكل منهما تكفي.',
@@ -300,6 +303,9 @@ window.SITE_I18N = {
     'faq.6.a': 'Если я не смогу устранить согласованную неисправность, за эту работу вы не платите.',
 
     'form.title': 'Пришлите мне советник',
+    'form.tg.cta': 'Отправьте файл напрямую в Telegram',
+    'form.tg.note': 'Быстрее всего — Telegram с файлом. Форма тоже подойдёт, ответ в течение одного рабочего дня.',
+    'eas.desc.pending': 'Полное описание скоро появится.',
     'form.lede': 'Расскажите, что нужно, и я отвечу в течение рабочего дня с ценой и сроком.',
     'form.tip.1': 'После отправки формы пришлите исходник мне лично в Telegram. Форма не передаёт ни файл, ни ссылку, так что ваш код через неё не проходит.',
     'form.tip.2': 'Напишите, что советник должен делать и что делает вместо этого. По одному предложению достаточно.',
@@ -477,6 +483,9 @@ window.SITE_I18N = {
     'faq.6.a': 'Si no puedo arreglar el fallo que acordamos, no pagas nada por ese trabajo.',
 
     'form.title': 'Envíame el EA',
+    'form.tg.cta': 'Envía el archivo directamente por Telegram',
+    'form.tg.note': 'Lo más rápido es Telegram con el archivo. El formulario también sirve, y respondo en un día laborable.',
+    'eas.desc.pending': 'La descripción completa, muy pronto.',
     'form.lede': 'Dime qué necesitas y te responderé en un día laborable con un precio y una fecha.',
     'form.tip.1': 'Después de enviar esto, mándame el archivo fuente por privado en Telegram. El formulario no lleva archivo ni enlace, así tu código no pasa por él.',
     'form.tip.2': 'Di qué debe hacer el EA y qué hace en su lugar. Una frase de cada basta.',
@@ -654,6 +663,9 @@ window.SITE_I18N = {
     'faq.6.a': '如果我修不好我们约定的那个故障，这项工作不收费。',
 
     'form.title': '把 EA 发给我',
+    'form.tg.cta': '直接在 Telegram 上发送文件',
+    'form.tg.note': '最快的方式是通过 Telegram 发送文件。表单也可以，我会在一个工作日内回复。',
+    'eas.desc.pending': '完整说明即将补充。',
     'form.lede': '告诉我你的需求，我会在一个工作日内回复价格和日期。',
     'form.tip.1': '提交这个表单之后，把源文件通过 Telegram 私下发给我。表单不接收文件，也不接收链接，你的代码不会经过它。',
     'form.tip.2': '说明 EA 应该做什么、实际做什么。各一句话就够。',
@@ -831,6 +843,9 @@ window.SITE_I18N = {
     'faq.6.a': 'Se não conseguir corrigir a avaria que combinámos, não paga nada por esse trabalho.',
 
     'form.title': 'Envie-me o EA',
+    'form.tg.cta': 'Envie o arquivo diretamente no Telegram',
+    'form.tg.note': 'O mais rápido é o Telegram com o arquivo. O formulário também funciona, e a resposta chega em um dia útil.',
+    'eas.desc.pending': 'A descrição completa está a caminho.',
     'form.lede': 'Diga-me o que precisa e respondo num dia útil com um preço e uma data.',
     'form.tip.1': 'Depois de enviar isto, mande-me o ficheiro-fonte em privado no Telegram. O formulário não leva ficheiro nem ligação, por isso o seu código não passa por ele.',
     'form.tip.2': 'Diga o que o EA deve fazer e o que faz em vez disso. Uma frase de cada chega.',

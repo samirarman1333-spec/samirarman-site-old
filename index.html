@@ -576,14 +576,11 @@
             <a class="box" href="https://www.mql5.com/en/market/product/186397" target="_blank" rel="noopener" aria-label="Smart Hedging Armor on MQL5">
               <span class="box-face">
                 <span class="box-name">Smart Hedging Armor</span>
-                <span class="box-artwrap"><!-- his own artwork for the MT4 card goes here: replace this slot with an <img class="box-art"> --><span class="box-art-slot" role="img" aria-label="Smart Hedging Armor"></span></span>
+                <span class="box-artwrap"><img class="box-art cover" src="cover-smart-hedging-armor-mt4.webp" alt="Smart Hedging Armor" width="1200" height="500" loading="lazy" decoding="async"></span>
                 <span class="box-chips"><span class="chip">MT4</span><span class="box-price">99 USD</span></span>
               </span>
             </a>
-            <!-- longer description pending from him; the line below is what the card showed until then
-     <p class="box-desc">Smart Hedging Armor is an advanced two-sided hedging and basket-management Expert Advisor designed for MetaTrader 4.</p>
--->
-            <p class="box-desc box-desc-pending" data-i18n="eas.desc.pending">Full description coming.</p>
+            <p class="box-desc">Smart Hedging Armor is a two-sided hedging and basket Expert Advisor for MetaTrader 4. At the start of a cycle it opens a Buy and a Sell together, then adds to whichever side is losing each time price moves a set distance against the last order, and takes groups of trades out of the basket as they turn positive instead of waiting for one large winner.<br>• A new cycle starts only when the range filter agrees: seven checks are scored (ADX low and falling, efficiency ratio under 0.30, box narrower than 8 ATR, at least four crosses of the 20 MA, a flat MA slope, Bollinger width under 1.15 times its own average, and H1 ADX under 25), five of them must pass and hold for three bars, an ADX above 30 vetoes the cycle, price must sit in the middle half of the box, and three bars of cooldown follow every finished cycle.<br>• Three independent GMT sessions (01:30 to 06:30, 08:00 to 11:30 and 17:00 to 20:00 by default) decide when a new cycle may open.<br>• Adds grow by the Lots step, 0.01 by default, up to a 0.1 lot cap per side, with fixed, additive or multiplicative sizing, and a hard limit of 100 open orders.<br>• Exits: groups of three to seven trades close once their combined profit passes a target, joining the winners with the worst loser; baskets of eight to fifteen and above close three to five of the best plus the losing side; the whole basket closes at a small dollar target, 0.5 by default, or when equity rises a set amount above the balance.<br>• Take profit of 25 points closes a single trade on each side around its break-even line, and a stop loss input exists but ships at 0.<br>• What to know before running it: this is a recovery system. It holds losing positions and adds to them, so the drawdown stays on the account until a basket closes, and the only brakes in the code are the order and lot caps and the optional Loss_USD basket stop.</p>
             <p class="box-meta"><a class="box-details" href="ea/smart-hedging-armor.html" data-i18n="eas.details">Details</a></p>
           </article>
           <article class="box-card" data-tags="mt4 gold">
@@ -671,10 +668,7 @@
                 <span class="box-chips"><span class="chip">MT4</span><span class="box-price">99 USD</span></span>
               </span>
             </a>
-            <!-- longer description pending from him; the line below is what the card showed until then
-     <p class="box-desc">Trade the breakout. Watch for the reversal. Let the system manage the trade.</p>
--->
-            <p class="box-desc box-desc-pending" data-i18n="eas.desc.pending">Full description coming.</p>
+            <p class="box-desc">BTCUSD Smart EA X1 is an Expert Advisor for MetaTrader 4 built on a breakout that fails. It measures the high and low of the last 20 bars, watches for price to break out of that range, and only enters when price closes back inside it, against the breakout. It holds one position at a time, never opens twice on the same bar, and defines one EA point as $10 per 1.00 lot so the distance inputs mean the same thing on any symbol.<br>• Stop loss fixed in EA points, 20 by default, or from ATR with period 14 and a 1.5 multiplier; take profit is off by default.<br>• Trailing stop of 10 EA points with a 5 point step, moving only after the trade is in profit.<br>• Lots are fixed, or a percentage of balance, 1% by default, divided by the stop distance, capped by the MaxLot input and by the broker maximum, and skipped when the result falls under the broker minimum.<br>• Filters: a maximum spread of 10 EA points, a GMT trading window from 01:00 to 17:00 by default with windows that cross midnight included, and the terminal's own automated trading switch.<br>• On-chart panel: balance, equity, open profit, today, week and month, spread against the limit, open trades, lot mode, and server and GMT time.<br>• What to know: there is no news filter and no equity stop in the code. With take profit at 0 a trade leaves on its stop loss or on the trailing stop, the range is read from whichever chart the EA is attached to, and the terminal has to be running and connected for the EA to manage the position.</p>
             <p class="box-meta"><a class="box-details" href="ea/btc-usd-smart-ea-x1.html" data-i18n="eas.details">Details</a></p>
           </article>
         </div>
